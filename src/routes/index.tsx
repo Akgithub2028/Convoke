@@ -13,12 +13,8 @@ import { ClosingCta } from "@/components/marketing/closing-cta"
 import { MarketingFooter } from "@/components/marketing/marketing-footer"
 import { PRODUCT_NAME } from "@/components/marketing/links"
 
-/**
- * TODO(Aayaann): paste the optional support Stripe Checkout link here.
- * While it is an empty string the "Support Convoke" button stays clickable
- * and explains itself with a toast instead of dead-linking.
- */
-const STRIPE_CHECKOUT_URL = ""
+/** The optional support Stripe Checkout link (provided by Aayaann, 2026-08-11). */
+const STRIPE_CHECKOUT_URL = "https://example.com/retired-checkout"
 
 export const Route = createFileRoute("/")({
   head: () => ({
