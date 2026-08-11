@@ -18,10 +18,24 @@ Convoke is an open-source event management platform for event-production profess
 
 This file is the centralized project memory. Keep it updated as decisions land.
 
+## Project memory (read FIRST, keep updated)
+
+| Doc | Memory type |
+| --- | --- |
+| `docs/memory/RULES.md` | Procedural — Aayaann's standing directives; binding |
+| `docs/memory/DECISIONS.md` | Semantic — every decision + why |
+| `docs/memory/BUILD-LOG.md` | Episodic — what actually happened, append per session |
+
+Add to these the moment something new is decided, learned, or directed. Nothing here is
+sacred — anything may be refactored toward the best possible product, following best
+engineering and UX/UI practices.
+
 ## Source-of-truth documents (read before building anything)
 
 | Doc | What it is |
 | --- | --- |
+| `docs/SPEC.md` | **The build spec** — IA, screens, acceptance criteria, data model |
+| `docs/reference/acceptance-checklist.md` | Product acceptance checklist |
 | `docs/video/transcript.md` | Product walkthrough overview |
 | `docs/video/actions.md` | Detailed product screen and action analysis |
 | `docs/video/ui_fidelity.md` | Extra pass: layout geometry, micro-style, usability cues |
