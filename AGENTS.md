@@ -36,6 +36,7 @@ engineering and UX/UI practices.
 | --- | --- |
 | `docs/SPEC.md` | **The build spec** — IA, screens, acceptance criteria, data model |
 | `docs/reference/acceptance-checklist.md` | Product acceptance checklist |
+| `docs/reference/design-references.md` | **Design evidence base for the rule-19 reconciliation pass** — Attio/Stripe/Luma/Notion Calendar/Cal.com/Linear/Vercel/Sessionize/Juicebox teardowns, the accent-colour analysis (Petrol `#0F6E70`), and the ranked 10-change shortlist |
 | `docs/video/transcript.md` | Product walkthrough overview |
 | `docs/video/actions.md` | Detailed product screen and action analysis |
 | `docs/video/ui_fidelity.md` | Extra pass: layout geometry, micro-style, usability cues |
