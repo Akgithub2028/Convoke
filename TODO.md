@@ -63,9 +63,11 @@ Source of truth for everything Aayaann asked + build status. Update continuously
   link → new password signs in, old one 401s, token can't be replayed, no account enumeration)
   + `tests/e2e/flows/password-reset.spec.ts` (4/4)
 - ✅ Verified a real delivery end-to-end (Resend accepted, `sent: true`, to aayaannkausar@gmail.com)
-- 🔨 **Resend account is still in TEST MODE — blocks all real mail.** `EMAIL_FROM` is
-  `onboarding@resend.dev`, so Resend 403s every recipient except aayaannkausar@gmail.com. Verify a
-  domain at resend.com/domains and set `EMAIL_FROM` to it (one-time config, needs Aayaann)
+- ✅ **Resend test mode RESOLVED 2026-08-11** — `convoke.vercel.app` is registered and
+  **verified** on Resend (DKIM + SPF green). Prod `EMAIL_FROM` is now
+  `Convoke <hello@example.com>`, so real mail goes to real recipients from the
+  production deployment. (Dev deployment still sends from `onboarding@resend.dev` until
+  it is flipped too.)
 
 ## Testing (harness live)
 - ✅ pnpm test (vitest unit, ics 7/7) · pnpm test:backend (78/78) · pnpm test:e2e
@@ -119,7 +121,20 @@ Source of truth for everything Aayaann asked + build status. Update continuously
 - ⏳ e2e flows work via plain links/forms/buttons (automated browser test)
 
 ## Ship
-- ⏳ Deploy: convex deploy + wrangler deploy (workers.dev), custom domain optional
+- ✅ **Deploy — LIVE 2026-08-11**: prod Convex `your-production-deployment` (deployed + seeded + all env
+  set) · Cloudflare Worker `convoke` on **https://convoke.vercel.app** (custom domain,
+  `convoke.vercel.app` kept as fallback origin). `.env.production` (committed,
+  public values) bakes the prod Convex URLs into every production build;
+  `OPENROUTER_API_KEY` is a Worker secret. Verified: 6 SSR routes 200, sign-in 200,
+  `/v1` 200 with the real `PUBLIC_API_TOKEN`, `/mcp` 401+resource_metadata challenge,
+  OAuth discovery advertising the `https://convoke.vercel.app` issuer.
+- ✅ **CI/CD**: `.github/workflows/ci.yml` (typecheck · lint · unit on push/PR to master)
+  gates `deploy.yml` via `workflow_run` (convex deploy → build → wrangler deploy →
+  `scripts/smoke-production.mjs`). Secrets set: `CONVEX_DEPLOY_KEY`,
+  `CLOUDFLARE_API_TOKEN` (scoped, not the global key), `CLOUDFLARE_ACCOUNT_ID`.
+- ✅ **Custom domain, one command**: `scripts/attach-domain.mjs` (Worker custom domain →
+  wait-for-200 → Convex `SITE_URL` → `EMAIL_FROM` once Resend verifies), paired with the
+  existing `scripts/configure-domain.mjs`. Both idempotent; documented in README → Deploy.
 - ⏳ Landing page: really good + simple; CTAs = open source (GitHub), try demo/sign up,
 - ✅ **Documentation (RULES.md 27)** — DONE 2026-08-11: `/docs` with 11 screenshot-led user-guide
   pages, a Scalar-rendered API reference over a hand-verified `openapi.json`, and an MCP page
