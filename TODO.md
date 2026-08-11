@@ -98,7 +98,7 @@ Source of truth for everything Aayaann asked + build status. Update continuously
 - ⏳ Landing page: really good + simple; CTAs = open source (GitHub), try demo/sign up,
 - ✅ **Documentation (RULES.md 27)** — DONE 2026-08-11: `/docs` with 11 screenshot-led user-guide
   pages, a Scalar-rendered API reference over a hand-verified `openapi.json`, and an MCP page
-  whose 27-tool table is generated from `convex/mcp.ts`. Fumadocs deferred (needs deps — see
+  whose tool table is generated from `convex/mcp.ts` (31 tools, guarded against drift). Fumadocs deferred (needs deps — see
   BUILD-LOG NEEDS-DEPS); native shell built on our tokens meanwhile.
 - ⏳ README: product tour, self-host, API docs, screenshots
 - ⏳ Manual verification prep: .ics imports (Google/Apple/Outlook), email previews
