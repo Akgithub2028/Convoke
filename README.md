@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://convoke.vercel.app">convoke.vercel.app</a> ·
+  <a href="https://convoke.vercel.app/launch.mp4">90-second film</a> ·
   <a href="#try-it">Try it</a> ·
   <a href="#self-host">Self-host</a> ·
   <a href="#api">API</a> ·
@@ -32,11 +33,12 @@ and everything updates live.
 
 | I want to… | Go to |
 | --- | --- |
-| Run an event (organizer demo) | `/login` — demo credentials shown on the page |
-| Submit a talk (public CFP) | `/submit/ai-engineer/ai-summit-2026/cfp` |
-| See what speakers see | `/portal` — open a speaker's emailed link (copy one from the organizer's Speakers table); no password |
-| Browse a published program | `/e/ai-engineer/ai-summit-2026` |
-| Read the docs | `/docs` |
+| Run an event (organizer demo) | [convoke.vercel.app/login](https://convoke.vercel.app/login) — `organizer@demo.convoke.example` / `demo2026` (also shown on the page) |
+| Submit a talk (public CFP) | [convoke.vercel.app/submit/ai-engineer/ai-summit-2026/cfp](https://convoke.vercel.app/submit/ai-engineer/ai-summit-2026/cfp) |
+| See what speakers see | [convoke.vercel.app/portal](https://convoke.vercel.app/portal) — open a speaker's emailed link (copy one from the organizer's Speakers table); no password |
+| Browse a published program | [convoke.vercel.app/e/ai-engineer/ai-summit-2026](https://convoke.vercel.app/e/ai-engineer/ai-summit-2026) |
+| Read the docs | [convoke.vercel.app/docs](https://convoke.vercel.app/docs) |
+| Watch the launch film | [convoke.vercel.app/launch.mp4](https://convoke.vercel.app/launch.mp4) (90 s) |
 
 ## What's inside
 
