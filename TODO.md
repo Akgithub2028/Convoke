@@ -8,7 +8,6 @@ Source of truth for everything Aayaann asked + build status. Update continuously
 - ✅ Full ingestion: video (4× Gemini 3.6 Flash via OpenRouter), 42 screenshots, brief,
   product feedback clarifications, competitor research
 - ✅ docs/SPEC.md + docs/memory (RULES/DECISIONS/BUILD-LOG) + AGENTS.md hub
-- ✅ acceptance eval kit cloned → local acceptance checks
 - ✅ Convex schema v2 (SPEC §5 + rubric amendments) pushed
 - 🔨 Backend contract: auth/events done; forms/submit/submissions/agenda/portal (orchestrator);
   comms+ics+seed (agent); evaluations+dashboard+public+API (agent)
@@ -33,6 +32,22 @@ Source of truth for everything Aayaann asked + build status. Update continuously
 - ⏳ Seed: rich demo world, demo-ready demo-mode links
 - 💤 Airtable one-click one-way sync (submissions/speakers/sessions rows; idempotent;
   product feedback: read-only mirror is enough — their automations fire on new rows)
+
+## Emails (rule 18e — Resend key live on deployment)
+- ✅ Speaker comms via Resend (real recipients send; @example.com demo → preview)
+- ✅ Workspace invite emails (addMember → platformEmails.sendWorkspaceInvite)
+- ⏳ Password reset email via Better Auth sendResetPassword wiring
+- ⏳ Verify a real delivery end-to-end to Aayaann's inbox (needs a real recipient)
+
+## Testing (harness live)
+- ✅ pnpm test (vitest unit, ics 7/7) · pnpm test:backend (78/78) · pnpm test:e2e
+  (Playwright: auth setup w/ hydration-retry, route crawler failing on ANY console
+  error/boundary, smoke specs). test:all runs everything.
+- 🔨 e2e currently 16/26 green — failures are in-flight slice churn (HMR duplication,
+  typed-Link to unbuilt routes); crawler PENDING routes get promoted to LIVE at
+  integration, then full suite must be green
+- ⏳ Post-workflow: per-flow deep e2e specs (form builder → publish → public submit →
+  queues → agenda drag → portal → evaluation), then keep green through reconciliation
 
 ## Quality / hill-climb
 - ⏳ First full pass review vs screenshots + video (UX 1:1 check), then vs SPEC acceptance

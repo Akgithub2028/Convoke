@@ -1,6 +1,6 @@
 # Sessionboard UX Forensics — Event Config & Public CFP Page
 
-Source: `$10,0000 product validation - release Brief/images/` (Sessionboard release brief screenshots).
+Source: `docs/initial-brief/images/` (Sessionboard release brief screenshots).
 Goal: forensic detail sufficient to recreate these screens ~1:1 in an open-source, light-mode, organizer-friendly clone.
 
 Images covered, in read order:
