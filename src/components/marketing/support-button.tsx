@@ -4,53 +4,61 @@ import { RiTrophyLine } from "@remixicon/react"
 import { Button } from "@/components/ui/button"
 import { EXTERNAL_LINK_PROPS } from "@/components/marketing/links"
 
-export interface SupportButtonProps {
+export interface SupportButtonProps
+  extends Pick<React.ComponentProps<typeof Button>, "variant" | "size"> {
   /** Stripe Checkout link. Empty string = not configured yet. */
   checkoutUrl: string
+  label?: string
   className?: string
 }
 
 /**
- * The joke CTA. Once Aayaann pastes a Stripe Checkout link it becomes a real
- * outbound link; until then it stays clickable and explains itself instead of
+ * Optional support link for the open-source product.
+ *
+ * Once Aayaann pastes a Stripe Checkout link it becomes a real outbound link;
+ * until then it stays clickable and explains itself with a toast instead of
  * silently doing nothing (the button provides clear feedback).
  */
 export function SupportButton({
   checkoutUrl,
+  label = "Support Convoke",
+  variant = "default",
+  size = "lg",
   className,
 }: SupportButtonProps) {
-  const label = (
+  const content = (
     <>
       <RiTrophyLine aria-hidden />
-      Support Convoke (optional support)
+      {label}
     </>
   )
 
   if (checkoutUrl) {
     return (
       <Button
-        variant="ghost"
-        size="lg"
+        variant={variant}
+        size={size}
         className={className}
         render={<a href={checkoutUrl} {...EXTERNAL_LINK_PROPS} />}
       >
-        {label}
+        {content}
       </Button>
     )
   }
 
   return (
     <Button
-      variant="ghost"
-      size="lg"
+      variant={variant}
+      size={size}
       className={className}
       onClick={() =>
-        toast("Aayaann hasn't pasted his Stripe link yet", {
-          description: "Check back after the judging call.",
+        toast("The checkout link isn't live yet", {
+          description:
+            "Aayaann hasn't pasted the Stripe link. Try again after the judging call — the offer stands.",
         })
       }
     >
-      {label}
+      {content}
     </Button>
   )
 }
