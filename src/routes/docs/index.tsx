@@ -17,7 +17,7 @@ export const Route = createFileRoute("/docs/")({
   component: DocsIndexPage,
   head: () => ({
     meta: [
-      { title: "Docs · Sessionboard" },
+      { title: "Docs · Convoke" },
       {
         name: "description",
         content:
