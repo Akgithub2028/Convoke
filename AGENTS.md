@@ -182,3 +182,4 @@ Routes in `src/routes` (file-based; never edit `routeTree.gen.ts`). Convex wired
   `git push origin master master:main`). **Never add a Claude co-author trailer.**
 - Keep this file updated when decisions, learnings, or scope changes land.
 - Deep specs live in `docs/`; this file holds only the always-needed facts.
+- Keep the existing sanitized prompt archive. Regenerate personal session records only when explicitly requested. Commit and push changes only when authorized.
