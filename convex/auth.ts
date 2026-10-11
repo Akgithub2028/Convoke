@@ -14,16 +14,13 @@ const siteUrl = process.env.SITE_URL ?? "http://localhost:3000"
 /**
  * Origins Better Auth accepts requests from. `baseURL` is trusted implicitly;
  * these are the *other* legitimate front doors the same deployment answers on:
- * the workers.dev fallback that stays live alongside the custom domain, and
- * local development. `EXTRA_TRUSTED_ORIGINS` (comma-separated) lets a
+ * local development and any explicitly configured preview origins. `EXTRA_TRUSTED_ORIGINS` (comma-separated) lets a
  * deployment add more — e.g. a preview URL — without a code change.
  */
 const trustedOrigins = Array.from(
   new Set(
     [
       siteUrl,
-      "https://convoke.vercel.app",
-      "https://convoke.vercel.app",
       "http://localhost:3000",
       ...(process.env.EXTRA_TRUSTED_ORIGINS ?? "")
         .split(",")
@@ -70,13 +67,9 @@ export const createAuth = (ctx: GenericCtx<DataModel>) => {
     database: authComponent.adapter(ctx),
     advanced: {
       ipAddress: {
-        // Both production front doors terminate at Cloudflare. The Worker
-        // copies its single-valued, edge-authenticated CF-Connecting-IP into
-        // this application-owned header before the auth subrequest crosses to
-        // Convex (src/lib/auth-server.ts). Prefer it over X-Forwarded-For:
-        // that header may be a multi-hop chain, which Better Auth correctly
-        // refuses without an exact trusted-proxy list. Local/CI has no edge;
-        // CI disables this limiter explicitly.
+        // The application proxy copies the hosting provider's authenticated
+        // client IP into this header before forwarding the request to Convex.
+        // Local development has no edge; CI disables the limiter explicitly.
         ipAddressHeaders: ["x-convoke-client-ip"],
       },
     },

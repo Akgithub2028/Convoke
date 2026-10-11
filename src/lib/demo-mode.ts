@@ -6,7 +6,7 @@
  * Off by default in production builds, so a self-hosted deployment never
  * shows credentials for an account that was never seeded — and whose
  * password is public. Our own hosted deployments opt in with
- * `VITE_DEMO_MODE=1` (committed in .env.production / .env.staging). Local
+ * `VITE_DEMO_MODE=1` (configured for a seeded deployment). Local
  * dev counts as demo mode: `pnpm dev` talks to a seeded playground.
  */
 export const DEMO_MODE =

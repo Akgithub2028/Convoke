@@ -19,7 +19,7 @@ import {
   MarketingSection,
   SectionIntro,
 } from "@/components/marketing/section"
-import { ProductGif, ProductShot } from "@/components/marketing/product-shot"
+import { ProductShot } from "@/components/marketing/product-shot"
 import type { ProductShotVariant } from "@/components/marketing/product-shot"
 import {
   DEMO_CFP_URL,
@@ -74,7 +74,7 @@ interface FeatureRow {
   title: string
   description: string
   icon: RemixiconComponentType
-  shot: ProductShotVariant | "agendaGif"
+  shot: ProductShotVariant
   link: { label: string; to?: "/login"; href?: string }
 }
 
@@ -99,7 +99,7 @@ const FEATURES: Array<FeatureRow> = [
     description:
       "See the whole program by day, by room, or by conflict. Double-book a room or a speaker and it tells you the moment you drop the talk.",
     icon: RiCalendarScheduleLine,
-    shot: "agendaGif",
+    shot: "agenda",
     link: { label: "Open the agenda", to: "/login" },
   },
   {
@@ -245,15 +245,7 @@ function FeatureRowBlock({
       </div>
 
       <div className={cn(flipped && "lg:order-1")}>
-        {feature.shot === "agendaGif" ? (
-          <ProductGif
-            src="/screenshots/agenda-flow.gif"
-            url="convoke.vercel.app/app/agenda"
-            alt="A recording of the agenda: a session is picked up from the day grid, dragged down the Main Stage column and dropped into a new time slot."
-          />
-        ) : (
-          <ProductShot variant={feature.shot} />
-        )}
+        <ProductShot variant={feature.shot} />
       </div>
     </div>
   )

@@ -27,14 +27,13 @@ import { execFile } from "node:child_process"
 import { promisify } from "node:util"
 import { resolve, dirname } from "node:path"
 import { fileURLToPath } from "node:url"
-import { homedir } from "node:os"
 
 const exec = promisify(execFile)
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 const OUT = resolve(root, "public/screenshots")
 const FRAMES = resolve(root, ".tour-frames")
 const GIF = resolve(OUT, "platform-tour.gif")
-const DOWNLOAD = resolve(homedir(), "Downloads/convoke-tour.gif")
+const DOWNLOAD = process.env.CONVOKE_TOUR_DOWNLOAD
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3000"
 const ORGANIZER = { email: "organizer@demo.convoke.example", password: "demo2026" }
@@ -475,6 +474,12 @@ async function buildGif(frames) {
     { maxBuffer: 1 << 26 }
   )
   log(`intermediate: ${mp4.replace(`${root}/`, "")}`)
+  // The homepage lightbox uses a small, seekable, captioned MP4 of the same tour.
+  await exec("ffmpeg", [
+    "-y", "-i", mp4, "-map", "0:v:0", "-an",
+    "-c:v", "libx264", "-crf", "19", "-pix_fmt", "yuv420p",
+    "-movflags", "+faststart", resolve(root, "public/launch.mp4"),
+  ], { maxBuffer: 1 << 26 })
 
   // One global palette over the whole tour, Bayer-dithered — the UI is flat
   // colour, so a per-frame palette would shimmer on every crossfade.
@@ -493,8 +498,10 @@ async function buildGif(frames) {
 
   const { size } = await stat(GIF)
   log(`saved ${GIF.replace(`${root}/`, "")} — ${(size / 1e6).toFixed(2)} MB`)
-  await copyFile(GIF, DOWNLOAD)
-  log(`copied to ${DOWNLOAD}`)
+  if (DOWNLOAD) {
+    await copyFile(GIF, DOWNLOAD)
+    log(`copied to ${DOWNLOAD}`)
+  }
   return size
 }
 

@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "vite dev --port 3000",
     "build": "vite build",
-    "build:staging": "CLOUDFLARE_ENV=dev vite build --mode staging",
-    "preview": "vite build && wrangler dev --host localhost:3000 --ip 127.0.0.1 --port 3000",
+    "build:staging": "vite build --mode staging",
+    "preview": "vite preview --host 127.0.0.1 --port 3000",
     "test": "vitest run",
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx}\"",
@@ -15,7 +15,7 @@
     "typecheck": "tsc --noEmit",
     "dev:setup": "convex dev --once",
     "dev:convex": "convex dev",
-    "deploy": "convex deploy -y && vite build && wrangler deploy && node scripts/smoke-production.mjs",
+    "deploy": "convex deploy -y && npx vercel --prod",
     "smoke": "node scripts/smoke-production.mjs",
     "cf-typegen": "wrangler types --include-runtime=false",
     "test:backend": "convex run seed:setup && node scripts/verify-backend.mjs",
@@ -116,6 +116,19 @@
     "typescript": "^6",
     "vite": "^8",
     "vitest": "^4",
-    "wrangler": "^4.120.0"
+    "wrangler": "^4.120.0",
+    "nitro": "3.0.26123000"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "packageManager": "pnpm@10.32.1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Akgithub2028/Convoke.git"
+  },
+  "author": {
+    "name": "Aayaann Kausar",
+    "email": "aayaannkausar@gmail.com"
   }
 }

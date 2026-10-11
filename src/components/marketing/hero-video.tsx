@@ -4,19 +4,8 @@ import { RiCloseLine, RiPlayFill } from "@remixicon/react"
 import { cn } from "@/lib/utils"
 import { ProductShot } from "@/components/marketing/product-shot"
 
-/**
- * The hero product shot with a launch-film play action (Aayaann, 2026-08-11:
- * "place it in the hero with action to start playing"). The still stays the
- * hero — it loads instantly and reads as the real product — and the play
- * affordance opens the film in a lightbox. `/launch.mp4` is the 1080p web
- * render of the final cut (93s, narrated, CRF 25 — well under the 25 MiB
- * Workers static-asset cap, and half the file the old cut shipped as, because
- * visitor bandwidth matters more here than pixel-perfection). The full-quality
- * master lives at `video/out/convoke-launch-final.mp4`, and a 720p
- * sub-10 MB cut for Discord at `video/out/convoke-launch-discord.mp4`.
- *
- * The label's duration has to match the file: re-render the film, re-measure,
- * update it here.
+/** The hero screenshot opens a captioned product tour captured from the
+ * running Convoke application. The MP4 is exported by capture-tour-gif.mjs.
  */
 export function HeroVideoShot() {
   const [open, setOpen] = React.useState(false)
@@ -47,7 +36,7 @@ export function HeroVideoShot() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label="Play the launch video"
+          aria-label="Play the product tour"
           className="absolute inset-0 flex items-start justify-center rounded-t-xl pt-[18%] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
         >
           <span
@@ -60,8 +49,8 @@ export function HeroVideoShot() {
               <RiPlayFill size={18} aria-hidden />
             </span>
             <span className="text-sm font-medium text-foreground">
-              Watch the film
-              <span className="ml-1.5 text-muted-foreground">93 sec</span>
+              Watch the tour
+              <span className="ml-1.5 text-muted-foreground">15 sec</span>
             </span>
           </span>
         </button>
@@ -71,7 +60,7 @@ export function HeroVideoShot() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Convoke launch video"
+          aria-label="Convoke product tour"
           className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/80 p-4 backdrop-blur-sm sm:p-10"
           onClick={() => setOpen(false)}
         >
@@ -85,7 +74,7 @@ export function HeroVideoShot() {
               autoPlay
               playsInline
               preload="metadata"
-              className="aspect-video w-full rounded-xl bg-black shadow-2xl"
+              className="aspect-[8/5] w-full rounded-xl bg-black shadow-2xl"
             />
             <button
               type="button"

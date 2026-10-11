@@ -1,7 +1,7 @@
 {
   "name": "convoke-video-v2-gemini",
   "version": "1.0.0",
-  "description": "High-energy SaaS launch video for Convoke (Gemini variant)",
+  "description": "Convoke product video production source",
   "private": true,
   "dependencies": {
     "@remotion/cli": "4.0.508",
@@ -23,5 +23,10 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "render": "remotion render src/index.ts ConvokeLaunch out/convoke-launch-gemini.mp4 --concurrency 4"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Akgithub2028/Convoke.git"
   }
 }

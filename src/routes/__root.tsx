@@ -127,9 +127,9 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       {
         name: "description",
         content:
-          "Call for papers, agenda and speaker management in one fast, simple tool. The open-source Sessionboard alternative.",
+          "Call for papers, agenda and speaker management in one fast, simple tool. Open-source event management for every team.",
       },
-      { name: "theme-color", content: "#2F5CE0" },
+      { name: "theme-color", content: "#5145CD" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Convoke" },
       { property: "og:title", content: "Convoke" },

@@ -15,7 +15,7 @@ import { PRODUCT_NAME } from "@/components/marketing/links"
 
 /** The one-line pitch used by every social/preview card for this page. */
 const SHARE_DESCRIPTION =
-  "The open-source Sessionboard alternative. Free, fast and easy to run — and your speakers will love it too."
+  "Bring your speakers, proposals, reviews, and agenda together in one open-source event management platform."
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "The open-source Sessionboard alternative. Collect talks, review and decide, build the agenda, give every speaker a portal and send the emails — one fast, simple tool. Free and MIT licensed.",
+          "Collect talks, review proposals, build the agenda, give every speaker a portal and send the emails — one fast, open-source event management platform.",
       },
       // The root sets site-wide defaults; the landing page is the one surface
       // that gets shared, so it overrides them with the positioning line

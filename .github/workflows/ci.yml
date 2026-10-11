@@ -1,29 +1,7 @@
 name: CI
 
-# The gate, in two tiers (simplified per Aayaann, 2026-08-12):
-#   · verify — every push and PR: typecheck, lint, OpenAPI drift, unit tests.
-#              Fast (~4 min); green verify is what deploys staging.
-#   · e2e    — the complete Playwright flows suite (tests/e2e/flows) against a
-#              LOCAL anonymous Convex backend booted inside the runner —
-#              hermetic: no cloud deployment, no shared seed data, no secrets.
-#              Runs ONLY on a promote (push to `prod`) and on manual
-#              workflow_dispatch, NOT on every dev commit — the suite takes
-#              ~35 min and was gating every push (since sharded 4 ways: ~5 min).
-#
-# Deploy workflows (deploy.yml → convoke.vercel.app, deploy-dev.yml →
-# convoke.vercel.app) trigger via workflow_run on THIS workflow's success. A
-# skipped e2e job counts as success; a red one still blocks the deploy.
-#
-# BYPASS: put `[skip-gate]` in the head commit message of a promote to skip
-# e2e there too — verify still runs, and prod deploys minutes after the push.
-# For copy tweaks and other low-risk releases; the next unflagged promote
-# runs the full suite again.
-#
-# `pnpm test:backend` (scripts/verify-backend.mjs) still runs only by hand: it
-# drives a live cloud deployment and mutates its seed data.
-#
-# Branches: `main` is canonical; `master` mirrors it during the transition
-# (local sessions still push master); `prod` is the release branch.
+# Verify source changes and run the hermetic browser suite on demand. Vercel
+# handles the frontend deployment from the connected repository.
 
 on:
   push:
@@ -54,11 +32,11 @@ jobs:
 
       - uses: pnpm/action-setup@v4
         with:
-          version: 11
+          version: 10.32.1
 
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
 
       - name: Install dependencies
@@ -110,11 +88,11 @@ jobs:
 
       - uses: pnpm/action-setup@v4
         with:
-          version: 11
+          version: 10.32.1
 
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
 
       - name: Install dependencies

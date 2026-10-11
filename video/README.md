@@ -1,15 +1,16 @@
-# Remotion video
+# Convoke video production
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+The current release ships a 15-second captioned product tour at
+`public/launch.mp4` in the repository root. It is built from the real UI by
+`scripts/capture-tour-gif.mjs`.
 
-Welcome to your Remotion project!
+This directory retains the original Remotion production sources. Generated
+footage from the prior branding and the narration lines that said the old
+product name have been retired from the current tree. To render a new
+long-form film, recapture the footage from a seeded local Convoke application
+using `node video/capture/capture.mjs all` from the repository root, prepare the
+clips with the existing `prep-clips*.mjs` scripts, and regenerate the changed
+narration from the updated text in `video/vo/lines.json`.
 
 ## Commands
 

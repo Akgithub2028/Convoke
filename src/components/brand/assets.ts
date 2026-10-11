@@ -1,12 +1,12 @@
 /**
  * Brand asset kit — one source of truth for the Convoke logo geometry,
  * plus pure client-side SVG/PNG generators for every asset we could need
- * (docs/memory/RULES.md #18). No server assets, no build step: the same rect
+ * (docs/memory/RULES.md #18). No server assets, no build step: the same vector
  * geometry drives the React `<LogoMark>`, the downloadable SVGs, the rasterised
  * PNGs, the social avatar, the OG banner, and the favicon.
  */
 
-export const BRAND_PRIMARY = "#2F5CE0"
+export const BRAND_PRIMARY = "#5145CD"
 export const BRAND_NAVY = "#17171A"
 export const BRAND_MUTED = "#6E6E76"
 export const BRAND_SURFACE = "#FAFAFA"
@@ -14,27 +14,14 @@ export const BRAND_WHITE = "#FFFFFF"
 
 export const WORDMARK = "Convoke"
 export const BRAND_TAGLINE =
-  "Open-source speaker and program management"
+  "Bring your entire event together"
 
 /** The mark is drawn in a 24×24 box. */
 export const MARK_VIEWBOX = 24
 
-export interface MarkRect {
-  x: number
-  y: number
-  width: number
-  height: number
-  rx: number
-  opacity: number
-}
-
-/** Time rail + three session blocks. */
-export const MARK_RECTS: Array<MarkRect> = [
-  { x: 2, y: 3, width: 3.2, height: 18, rx: 1.6, opacity: 1 },
-  { x: 7.8, y: 3, width: 14.2, height: 4.6, rx: 2, opacity: 0.4 },
-  { x: 7.8, y: 9.7, width: 9.6, height: 4.6, rx: 2, opacity: 1 },
-  { x: 7.8, y: 16.4, width: 12.4, height: 4.6, rx: 2, opacity: 0.65 },
-]
+/** Four rounded forms converge around a central diamond. */
+export const MARK_PATH = "M4.5 2.5 H8.2 Q10 2.5 10 4.3 V7.4 L12 9.4 L9.4 12 L7.4 10 H4.3 Q2.5 10 2.5 8.2 V4.3 Q2.5 2.5 4.5 2.5 Z"
+export const MARK_ROTATIONS = [0, 90, 180, 270] as const
 
 export type BrandVariant =
   | "mark-boxed"
@@ -42,13 +29,13 @@ export type BrandVariant =
   | "lockup"
   | "wordmark"
 
-/** `color` = brand blue on transparent; `inverse` = white, for dark surfaces. */
+/** `color` = brand indigo on transparent; `inverse` = white, for dark surfaces. */
 export type BrandTone = "color" | "inverse"
 
-const FONT_STACK = `'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif`
+const FONT_STACK = `'Instrument Sans Variable', 'Instrument Sans', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif`
 
-/** Wordmark width as a multiple of its font size (Inter Semibold, tight). */
-const WORDMARK_WIDTH_RATIO = 5.35
+/** Wordmark width as a multiple of its font size (Instrument Sans Semibold, tight). */
+const WORDMARK_WIDTH_RATIO = 3.9
 /** Lockup metrics, all relative to the mark size. */
 const LOCKUP_GAP = 0.28
 const LOCKUP_FONT = 0.62
@@ -57,15 +44,11 @@ function markColor(tone: BrandTone): string {
   return tone === "inverse" ? BRAND_WHITE : BRAND_PRIMARY
 }
 
-function rectsMarkup(color: string, scale = 1, dx = 0, dy = 0): string {
-  return MARK_RECTS.map((rect) => {
-    const x = (rect.x * scale + dx).toFixed(3)
-    const y = (rect.y * scale + dy).toFixed(3)
-    const w = (rect.width * scale).toFixed(3)
-    const h = (rect.height * scale).toFixed(3)
-    const rx = (rect.rx * scale).toFixed(3)
-    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${color}" opacity="${rect.opacity}"/>`
-  }).join("")
+function markMarkup(color: string, scale = 1, dx = 0, dy = 0): string {
+  const paths = MARK_ROTATIONS.map(
+    (rotation) => `<path d="${MARK_PATH}" transform="rotate(${rotation} 12 12)" fill="${color}"/>`,
+  ).join("")
+  return `<g transform="translate(${dx} ${dy}) scale(${scale})">${paths}</g>`
 }
 
 function svgDocument(
@@ -88,12 +71,12 @@ export function markSvg(size: number, tone: BrandTone = "color"): string {
   return svgDocument(
     size,
     size,
-    rectsMarkup(markColor(tone), scale),
+    markMarkup(markColor(tone), scale),
     `${WORDMARK} logomark`,
   )
 }
 
-/** Mark inside a rounded brand-blue (or white) tile — the app icon shape. */
+/** Mark inside a rounded brand-indigo (or white) tile — the app icon shape. */
 export function markBoxedSvg(
   size: number,
   tone: BrandTone = "color",
@@ -101,7 +84,7 @@ export function markBoxedSvg(
 ): string {
   const boxFill = tone === "inverse" ? BRAND_WHITE : BRAND_PRIMARY
   const glyphFill = tone === "inverse" ? BRAND_PRIMARY : BRAND_WHITE
-  const glyph = size * 0.62
+  const glyph = size * 0.70
   const scale = glyph / MARK_VIEWBOX
   const offset = (size - glyph) / 2
   const radius = (size * cornerRatio).toFixed(3)
@@ -109,7 +92,7 @@ export function markBoxedSvg(
     size,
     size,
     `<rect width="${size}" height="${size}" rx="${radius}" fill="${boxFill}"/>` +
-      rectsMarkup(glyphFill, scale, offset, offset),
+      markMarkup(glyphFill, scale, offset, offset),
     `${WORDMARK} app icon`,
   )
 }
@@ -139,13 +122,13 @@ export function lockupSvg(markSize: number, tone: BrandTone = "color"): string {
   return svgDocument(
     width,
     height,
-    rectsMarkup(markColor(tone), scale) +
+    markMarkup(markColor(tone), scale) +
       `<text x="${(markSize + gap).toFixed(2)}" y="${(height / 2).toFixed(2)}" dominant-baseline="central" font-family="${FONT_STACK}" font-size="${fontSize.toFixed(2)}" font-weight="600" letter-spacing="${(-fontSize * 0.02).toFixed(3)}" fill="${textColor}">${WORDMARK}</text>`,
     `${WORDMARK} logo`,
   )
 }
 
-/** 1:1 social profile picture — mark centred on brand blue. */
+/** 1:1 social profile picture — mark centred on brand indigo. */
 export function socialAvatarSvg(size: number): string {
   const glyph = size * 0.52
   const scale = glyph / MARK_VIEWBOX
@@ -154,7 +137,7 @@ export function socialAvatarSvg(size: number): string {
     size,
     size,
     `<rect width="${size}" height="${size}" fill="${BRAND_PRIMARY}"/>` +
-      rectsMarkup(BRAND_WHITE, scale, offset, offset),
+      markMarkup(BRAND_WHITE, scale, offset, offset),
     `${WORDMARK} profile picture`,
   )
 }
@@ -173,7 +156,7 @@ export function ogImageSvg(): string {
     [
       `<rect width="${width}" height="${height}" fill="${BRAND_SURFACE}"/>`,
       `<rect x="0" y="0" width="${width}" height="10" fill="${BRAND_PRIMARY}"/>`,
-      rectsMarkup(BRAND_PRIMARY, scale, left, markTop),
+      markMarkup(BRAND_PRIMARY, scale, left, markTop),
       `<text x="${left + markSize + 34}" y="${markTop + markSize / 2}" dominant-baseline="central" font-family="${FONT_STACK}" font-size="76" font-weight="600" letter-spacing="-1.6" fill="${BRAND_NAVY}">${WORDMARK}</text>`,
       `<text x="${left}" y="${markTop + markSize + 96}" font-family="${FONT_STACK}" font-size="40" font-weight="500" letter-spacing="-0.6" fill="${BRAND_MUTED}">${BRAND_TAGLINE}</text>`,
       `<text x="${left}" y="${markTop + markSize + 156}" font-family="${FONT_STACK}" font-size="28" font-weight="500" letter-spacing="-0.2" fill="${BRAND_PRIMARY}">Call for speakers · Review · Speaker portal · Agenda</text>`,
@@ -269,7 +252,7 @@ function setFont(
 
 /**
  * Rasterise a variant. Text is drawn with Canvas 2D (not inside the SVG) so the
- * loaded Inter Variable webfont is actually used — an `<img>` built from an SVG
+ * loaded Instrument Sans webfont is actually used — an `<img>` built from an SVG
  * blob cannot load webfonts.
  */
 async function renderBrandCanvas(
@@ -343,7 +326,7 @@ export async function downloadSocialAvatarPng(px: number): Promise<void> {
   triggerDownload(await canvasToBlob(canvas), `convoke-social-${px}.png`)
 }
 
-/** 1200×630 OG banner PNG, text drawn with the real Inter. */
+/** 1200×630 OG banner PNG, text drawn with the real Instrument Sans. */
 export async function downloadOgImagePng(): Promise<void> {
   await document.fonts.ready
   const width = 1200

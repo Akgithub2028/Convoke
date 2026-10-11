@@ -27,7 +27,7 @@ export const { getToken, fetchAuthQuery, fetchAuthMutation, fetchAuthAction } =
   authServer
 
 /**
- * Carry Cloudflare's canonical client address across the Worker → Convex
+ * Carry the hosting provider's canonical client address across the app → Convex
  * subrequest boundary under an application-owned header. Cloudflare reserves
  * and may rewrite its own `CF-Connecting-IP` header on subrequests; a plain
  * header clone therefore is not a dependable contract. We always overwrite
@@ -36,7 +36,9 @@ export const { getToken, fetchAuthQuery, fetchAuthMutation, fetchAuthAction } =
  */
 export const handler = (request: Request) => {
   const headers = new Headers(request.headers)
-  const clientIp = headers.get("cf-connecting-ip")
+  const clientIp = process.env.VERCEL === "1"
+    ? headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim()
+    : headers.get("cf-connecting-ip")
   if (clientIp) headers.set("x-convoke-client-ip", clientIp)
   else headers.delete("x-convoke-client-ip")
   return authServer.handler(new Request(request, { headers }))

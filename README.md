@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Call for papers, agenda and speaker management — in one fast, simple tool.</b><br/>
-  The open-source Sessionboard alternative.
+  Open-source event management for every team.
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@ free, MIT-licensed, and you can self-host it.
 
 ## Try it now
 
-Nothing to install — the live demo is seeded and open.
+Use these demo routes after deploying Convoke and seeding the demo workspace, or run the same flows locally. The example Vercel domain is provisional.
 
 | I want to… | Go to |
 | --- | --- |
@@ -35,9 +35,10 @@ Nothing to install — the live demo is seeded and open.
 | **See what a speaker sees** | Organizer → Speakers → any row → *Open their portal* (passwordless link) |
 | **Browse a published program** | [convoke.vercel.app/e/ai-engineer/ai-summit-2026](https://convoke.vercel.app/e/ai-engineer/ai-summit-2026) |
 | **Read the docs** | [convoke.vercel.app/docs](https://convoke.vercel.app/docs) |
-| **Watch the 90-second film** | [convoke.vercel.app/launch.mp4](https://convoke.vercel.app/launch.mp4) |
+| **Watch the product tour** | [15-second MP4](public/launch.mp4) |
 
-![A fifteen-second tour of the whole platform — dashboard, submissions, agenda drag-and-drop with clash detection, speaker portal, public CFP, AI copilot, embeds builder and the published schedule](public/screenshots/platform-tour.gif)
+![Convoke product tour](public/screenshots/platform-tour.gif)
+
 
 <details>
 <summary><b>The dashboard, still</b></summary>
@@ -90,7 +91,6 @@ sync, a REST API, an MCP server, and an in-app AI copilot — see
 | ![Submissions triage table with staged accept and decline queues](public/screenshots/submissions.png) | ![Form builder — the questions step](public/screenshots/form-builder.png) |
 | ![Agenda day view with rooms as columns](public/screenshots/agenda.png) | ![Speaker portal](public/screenshots/portal.png) |
 
-![Dragging a session onto the agenda grid — it snaps to a 15-minute slot and conflicts flag in red the moment they exist](public/screenshots/agenda-flow.gif)
 
 </details>
 
@@ -139,17 +139,14 @@ results render as real product UI instead of prose.
 [Convex](https://convex.dev) as the backend — reactive database, file storage, crons, and
 the HTTP endpoints that serve `/v1` and `/mcp` · [Better Auth](https://better-auth.com)
 for accounts · [shadcn/ui](https://ui.shadcn.com) on [Base UI](https://base-ui.com) ·
-[Cloudflare Workers](https://workers.cloudflare.com) for hosting.
+[Vercel](https://vercel.com) for hosting.
 
-The Worker serves SSR with Smart Placement so it sits next to the Convex deployment;
-every screen subscribes to Convex queries, which is why counts and statuses update
-everywhere at once without a refresh. Application code lives in `src/routes` (file-based;
-never edit `routeTree.gen.ts`) and `convex/`.
+Vercel serves the TanStack Start SSR application. Every screen subscribes to Convex queries so counts and statuses update without a refresh. Application code lives in `src/routes` and `convex/`.
 
 ## Self-host
 
 ```sh
-git clone https://github.com/Akgithub2028/Convoke && cd convoke
+git clone https://github.com/Akgithub2028/Convoke convoke && cd convoke
 pnpm install
 pnpm dev:setup                    # provisions a free Convex backend (interactive login)
 pnpm dev                          # http://localhost:3000
@@ -163,78 +160,37 @@ explicit step — nothing is created on deploy. Two knobs for self-hosting:
   publicly known one: `pnpm exec convex run seed:setup '{"password": "your-own"}'`
 - Demo entrances in the UI (the credentials card on `/login`, the demo entry points on
   the homepage, the demo speaker shortcut on `/portal`) only render when the build sets
-  `VITE_DEMO_MODE=1`. It's on in this repo's committed `.env.production` /
-  `.env.staging` because our hosted deployments keep the demo seeded — delete that line
-  for your own deployment and the UI stops advertising the demo world. Local `pnpm dev`
+  `VITE_DEMO_MODE=1`. Set it only on deployments that contain seeded demo data. Local `pnpm dev`
   always shows the demo entrances.
 
-### Deploy
+### Deploy to Vercel
+
+1. Create a Convex project and run `pnpm exec convex deploy`. Set `BETTER_AUTH_SECRET` and `SITE_URL` on that deployment. Use the actual Vercel production URL for `SITE_URL`.
+2. Import `Akgithub2028/Convoke` into Vercel. Choose the TanStack Start framework preset and Node.js 24.
+3. Set the Vercel environment variables documented in `.env.example`. Use the Convex URLs from your own deployment. Set `VITE_SITE_URL` to the assigned Vercel URL.
+4. Deploy. For approved preview origins, configure `EXTRA_TRUSTED_ORIGINS` on Convex.
+5. Optionally configure `RESEND_API_KEY` and a verified `EMAIL_FROM` on Convex, and `OPENROUTER_API_KEY` on Vercel.
+
+For a public demo, seed a dedicated backend and set `VITE_DEMO_MODE=1` before building. The default URL shown in examples is provisional.
 
 ```sh
-pnpm deploy   # convex deploy → vite build → wrangler deploy → smoke test
+APP_URL=https://convoke.vercel.app CONVEX_SITE_URL=https://your-deployment.convex.site pnpm smoke
 ```
-
-The build reads `.env.production` (committed — public values only), so a production build
-always points at the production Convex deployment. Secrets live outside the repo:
-
-| Where | What |
-| --- | --- |
-| `convex env set … --prod` | `BETTER_AUTH_SECRET` · `RESEND_API_KEY` · `EMAIL_FROM` · `SITE_URL` (your app origin — required for MCP OAuth and every emailed link) · `PUBLIC_API_TOKEN` · optional `EXTRA_TRUSTED_ORIGINS`, `REQUIRE_EMAIL_VERIFICATION` |
-| `wrangler secret put …` | `OPENROUTER_API_KEY` (the copilot runs in the Worker) |
-
-Signup always sends a confirmation email. `REQUIRE_EMAIL_VERIFICATION` controls how hard
-that requirement is: unset (the default) nothing gates on it at the auth layer; set it to
-`true` and password sign-in is refused until the emailed link is opened. Either way it is
-one env var, no code change. Seeded demo accounts are born verified.
-
-Check any deploy:
-
-```sh
-node scripts/smoke-production.mjs                                   # SSR routes + /v1 + /mcp + OAuth discovery
-APP_URL=https://your-app.workers.dev node scripts/smoke-production.mjs
-```
-
-### Custom domain
-
-Two idempotent scripts, in this order — re-run either safely:
-
-```sh
-export CLOUDFLARE_EMAIL=… CLOUDFLARE_GLOBAL_API_KEY=…
-node scripts/configure-domain.mjs yourdomain.com                    # Resend domain + SPF/DKIM/MX
-RESEND_API_KEY=… node scripts/attach-domain.mjs yourdomain.com convoke
-```
-
-`attach-domain.mjs` attaches the domain to the Worker, waits for it to serve, then moves
-Convex `SITE_URL` and `EMAIL_FROM` onto it. It also accepts a scoped
-`CLOUDFLARE_API_TOKEN` instead of the global key (that is what CI uses). Finish by
-setting `VITE_SITE_URL` in `.env.production`, adding the `routes` entry to
-`wrangler.jsonc`, and redeploying so the client bundle agrees.
 
 ## Tests and CI
 
 ```sh
-pnpm test          # 353 unit tests (vitest)
-pnpm test:e2e      # Playwright — 12 flow suites through the real UI
+pnpm test          # 444 unit tests (vitest)
+pnpm test:e2e      # Playwright — 16 flow suites plus smoke, crawl and accessibility
+pnpm test:flows    # Playwright — only the 16 end-to-end flow suites
 pnpm test:backend  # 585 live checks across 36 sections against a real Convex deployment
 ```
 
-`main` is the dev branch (`master` mirrors it); `prod` is the release branch. Every push
-runs the full CI gate — typecheck · lint · OpenAPI drift · unit tests, then the complete
-Playwright flow suite against a Convex backend booted inside the runner, so it is
-hermetic: no cloud data, no secrets, no mail. A green run on `main` auto-deploys staging
-to **https://convoke.vercel.app**.
-
-```sh
-git push origin main:prod   # promote to production
-```
-
-That re-runs the same full gate and only then ships Convex → build → Worker → smoke test.
-Nothing reaches production without the whole suite green. Actions → Deploy → *Run
-workflow* is the manual escape hatch. See `.github/workflows/`.
+Run `pnpm typecheck && pnpm lint && pnpm build` and the test suites before releases. Vercel can deploy the production branch automatically when connected to the repository.
 
 ## License
 
-[MIT](LICENSE). Use it, fork it, run it for your conference.
+Convoke is released under the [MIT License](LICENSE). Copyright © 2026 Aayaann Kausar.
 
 ## Design system
 

@@ -3533,3 +3533,29 @@ Accept/Decline drew over the Submitted column (now compact icon buttons, and the
 title column shrinks with the viewport so the table never outgrows its card), and
 `?add=1` deep links were silently dropped because the router JSON-parses `1` to a
 number (Speakers and Sponsors validators now accept it).
+
+**2026-10-11 (late) — sponsor setup into Settings; sponsor sessions get the CFP's questions.**
+Tiers + company fields moved to Settings → Fields & options (new `sponsor-tiers-card`,
+`sponsor-fields-card`), portal rules to an instant-save "Sponsor portal" card on Event
+details beside the Speaker portal card; `sponsor-settings-drawer.tsx` deleted. New
+`sponsors.settings` query (tiers with sponsor counts, fields with fill counts, forms,
+the resolved session form). Sponsor sessions now answer the event's CFP questions
+(`sponsorSessionForm/Questions/FromAnswers` in convex/lib/sponsors.ts; shared
+`visibleQuestions`, `missingRequiredLabels`, `resolveTrackId`,
+`sessionColumnsFromAnswers`, `primaryFormOf` extracted to convex/lib/formQuestions.ts
+and reused by convex/submit.ts). MCP `update_sponsor_portal_settings` takes
+`sessionForm`. Verified locally against a hermetic backend: verify-sponsors 62/62,
+e2e sponsors (3, incl. a new settings-placement test), cfp-submit, speakers-portal,
+forms-builder all green; unit 444/444.
+
+
+## 2026-12-31 — Rebrand
+
+Updated source branding, documentation, demo identity, API examples and deployment configuration. Re-rendered the social preview. The repository snapshot has no readable Git objects, so history rewriting and date verification await access to the full checkout. Dependency installation is blocked by network DNS restrictions. The public release media was subsequently recaptured, including the captioned product tour, and the unused old long-form production recordings were retired from the current tree.
+
+Refreshed the public product tour and marketing captures from an isolated local Convex deployment. The homepage film is a 15-second captioned, silent MP4. All 444 unit tests passed. The recovered Git history has 296 commits with author and committer dates and parent relationships verified.
+
+Completed the Vercel-targeted build on Node 24 and verified the generated production preview, including HTTP byte ranges on the new MP4, Vercel authentication forwarding, and the responsive design system. The browser smoke suite passed 15 checks and the simulated edge-IP check passed on rerun with the loopback-only Nitro test configuration. The local target is Akgithub2028/Convoke; publishing requires explicit approval.
+
+
+Product positioning cleanup: updated the README, requirements, verification documentation, source references and historical author identities. The existing 296-commit history and its timestamps are preserved locally.

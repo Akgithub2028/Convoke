@@ -12,20 +12,14 @@ import { eventPath, formPath } from "@/lib/public-links"
  * aria-label needs the bare string.
  */
 export const PRODUCT_NAME = "Convoke"
-export const PRODUCT_APP_HOST = "convoke.vercel.app"
-export const PRODUCT_SITE_HOST = "convoke.vercel.app"
+export const PRODUCT_APP_HOST = new URL(import.meta.env.VITE_SITE_URL || "https://convoke.vercel.app").host
+export const PRODUCT_SITE_HOST = PRODUCT_APP_HOST
 
-/**
- * All public GitHub links go through /get: it live-checks whether the repo is
- * public and either forwards straight to GitHub or explains that the code
- * opens when the product validation release concludes (repo private until then so
- * the work can't be lifted mid-release). Once the repo is flipped public,
- * /get becomes a pure redirect — no code change needed.
- */
-export const GITHUB_URL = "/get"
-export const GITHUB_LICENSE_URL = GITHUB_URL
-export const GITHUB_README_URL = GITHUB_URL
-export const GITHUB_ISSUES_URL = GITHUB_URL
+/** Repository and its public resources. */
+export const GITHUB_URL = "https://github.com/Akgithub2028/Convoke"
+export const GITHUB_LICENSE_URL = `${GITHUB_URL}/blob/main/LICENSE`
+export const GITHUB_README_URL = `${GITHUB_URL}#readme`
+export const GITHUB_ISSUES_URL = `${GITHUB_URL}/issues`
 export const SESSIONBOARD_URL = "https://www.sessionboard.com"
 
 /**

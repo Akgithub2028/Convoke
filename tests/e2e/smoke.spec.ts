@@ -24,7 +24,7 @@ test.describe("landing + design system", () => {
   test("design system renders brand + components", async ({ page }) => {
     const watcher = watchConsole(page)
     await page.goto("/design-system")
-    await expect(page.getByText(/#2F5CE0/i).first()).toBeVisible()
+    await expect(page.getByText(/#5145CD/i).first()).toBeVisible()
     await assertNoErrorBoundary(page, "/design-system")
     watcher.assertClean("/design-system")
   })
@@ -33,11 +33,13 @@ test.describe("landing + design system", () => {
 test.describe("organizer auth flow", () => {
   test("auth proxy preserves the Cloudflare client IP and drops a spoofed bridge header", async ({
     request,
+    baseURL,
   }) => {
+    const origin = new URL(baseURL ?? "http://127.0.0.1:3000").origin
     const edgeIp = "203.0.113.77"
     const signIn = await request.post("/api/auth/sign-in/email", {
       headers: {
-        Origin: "http://localhost:3000",
+        Origin: origin,
         "cf-connecting-ip": edgeIp,
       },
       data: DEMO_ORGANIZER,
@@ -51,7 +53,7 @@ test.describe("organizer auth flow", () => {
     const spoofedIp = "198.51.100.88"
     const spoofedSignIn = await request.post("/api/auth/sign-in/email", {
       headers: {
-        Origin: "http://localhost:3000",
+        Origin: origin,
         "x-convoke-client-ip": spoofedIp,
       },
       data: DEMO_ORGANIZER,

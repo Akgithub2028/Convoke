@@ -27,8 +27,7 @@ trail visible).
 5. **Video is source of truth**: processed via OpenRouter `google/gemini-3.6-flash`
    (Aayaann chose the model) — full transcript + visual cues + usability. Re-run passes
    through the same route when deeper video context is needed.
-6. **Git flow**: GitHub repo, commit + push incrementally ("so we have incremental
-   progress"). **Never add a Claude co-author trailer.** Repo: Akgithub2028/Convoke.
+6. **Git flow**: Keep changes local until Aayaann explicitly authorizes a push. Preserve existing commit dates and count when performing a requested history cleanup. Never add a co-author trailer.
 7. **AGENTS.md + docs/ are the centralized project memory** — episodic (build log),
    semantic (specs, domain facts), procedural (rules, workflows). Keep continuously
    updated; "it becomes a normal part of the development flow, also interacting back
@@ -248,3 +247,6 @@ trail visible).
     (PageHeader, EmptyState, DataToolbar, StatusPill, DrawerShell, WizardShell), shadcn
     `src/components/ui/*` bases, and the tokens in `src/styles.css` — no bespoke
     one-off headers, pills, drawers, toolbars, or hardcoded hexes.
+
+
+31. **Convoke release setup:** Use the new repository and Vercel configuration. Rewrites of existing commit history must preserve author and committer timestamps and avoid additional commits.

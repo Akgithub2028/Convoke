@@ -91,7 +91,7 @@ export const Route = createFileRoute("/submit/$workspaceSlug/$eventSlug/$formSlu
 const VALIDATION_TOAST = "Missing required fields. Complete the highlighted fields below."
 
 function storageKey(eventSlug: string, formSlug: string) {
-  return `sessionboard:submit:${eventSlug}/${formSlug}`
+  return `convoke:submit:${eventSlug}/${formSlug}`
 }
 
 interface StoredProgress {

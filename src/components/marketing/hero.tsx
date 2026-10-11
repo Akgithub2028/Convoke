@@ -23,6 +23,7 @@ export function Hero() {
   return (
     <section className="relative w-full overflow-hidden border-b border-border/70 bg-card pt-16 pb-0 sm:pt-24">
       <GridBackdrop />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[34rem] bg-[radial-gradient(ellipse_at_top,var(--primary-surface)_0%,transparent_68%)] opacity-80" />
 
       <div className="container-page relative">
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
@@ -42,15 +43,14 @@ export function Hero() {
               "mt-7 text-[2.5rem] leading-[1.02] text-balance sm:text-6xl lg:text-[4.25rem]"
             )}
           >
-            <TextReveal text="Call for papers, agenda and speaker management." />{" "}
+            <TextReveal text="From first proposal to final agenda." />{" "}
             <span className="text-muted-foreground">
-              <TextReveal text="In one fast, simple tool." />
+              <TextReveal text="Bring it all together." />
             </span>
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">
-            The open-source Sessionboard alternative. Free, fast and easy to
-            run — and your speakers will love it too.
+            Collect proposals, coordinate speakers and build a conflict-free agenda in one collaborative workspace.
           </p>
 
           <div className="mt-9 flex w-full flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center">

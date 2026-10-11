@@ -16,7 +16,7 @@ const listeners = new Set<() => void>()
 const snapshots = new Map<string, { raw: string | null; value: Array<string> }>()
 
 function storageKey(slug: string): string {
-  return `sessionboard:my-schedule:${slug}`
+  return `convoke:my-schedule:${slug}`
 }
 
 function readRaw(slug: string): string | null {

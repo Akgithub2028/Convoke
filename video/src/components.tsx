@@ -11,12 +11,10 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion"
-import { EASE_OUT, FONT, MARK_RECTS, MARK_VIEWBOX, color } from "./theme"
+import { EASE_OUT, FONT, MARK_PATH, MARK_ROTATIONS, MARK_VIEWBOX, color } from "./theme"
 
 /**
- * The Convoke logomark — a time rail plus three session blocks — animated:
- * the rail draws down, the blocks slide in with a stagger. Geometry is the
- * brand kit's, verbatim.
+ * The Convoke logomark animates four forms converging around a central diamond.
  */
 export const AnimatedMark: React.FC<{
   size: number
@@ -27,23 +25,20 @@ export const AnimatedMark: React.FC<{
   const { fps } = useVideoConfig()
   return (
     <svg width={size} height={size} viewBox={`0 0 ${MARK_VIEWBOX} ${MARK_VIEWBOX}`}>
-      {MARK_RECTS.map((r, i) => {
+      {MARK_ROTATIONS.map((rotation, i) => {
         const appear = spring({
           frame: frame - delay - i * 4,
           fps,
           config: { damping: 16, stiffness: 120, mass: 0.7 },
         })
-        const slide = interpolate(appear, [0, 1], [i === 0 ? -6 : 8, 0])
+        const slide = interpolate(appear, [0, 1], [-4, 0])
         return (
-          <rect
-            key={i}
-            x={r.x + (i === 0 ? 0 : slide)}
-            y={r.y + (i === 0 ? slide : 0)}
-            width={r.width}
-            height={r.height}
-            rx={r.rx}
+          <path
+            key={rotation}
+            d={MARK_PATH}
+            transform={`rotate(${rotation} 12 12) translate(${slide} ${slide})`}
             fill={tint}
-            opacity={r.opacity * appear}
+            opacity={appear}
           />
         )
       })}

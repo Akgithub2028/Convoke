@@ -336,7 +336,7 @@ function textToHtml(body: string): string {
   const linked = escaped.replace(
     URL_IN_TEXT,
     (url) =>
-      `<a href="${url}" style="color:#2f5ce0;text-decoration:underline;">${url}</a>`,
+      `<a href="${url}" style="color:#5145CD;text-decoration:underline;">${url}</a>`,
   )
   return linked
     .split(/\n{2,}/)
@@ -401,7 +401,7 @@ function calendarBlock(input: CalendarBlockInput): string {
     description: input.eventName,
   }
   const link = (href: string, label: string) =>
-    `<a href="${escapeHtml(href)}" style="color:#2f5ce0;text-decoration:underline;white-space:nowrap;">${label}</a>`
+    `<a href="${escapeHtml(href)}" style="color:#5145CD;text-decoration:underline;white-space:nowrap;">${label}</a>`
 
   const where = input.location
     ? `<div style="color:#64748b;">${escapeHtml(input.location)}</div>`

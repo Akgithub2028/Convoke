@@ -284,13 +284,15 @@ const SURFACE_COLORS: Array<Swatch> = [
 ]
 
 const BRAND_COLORS: Array<Swatch> = [
-  { name: "Primary", token: "--primary", hex: "#2F5CE0", fg: "#FFFFFF" },
+  { name: "Primary", token: "--primary", hex: "#5145CD", fg: "#FFFFFF" },
   {
     name: "Primary hover",
     token: "--primary-hover",
-    hex: "#2950C0",
+    hex: "#4438B5",
     fg: "#FFFFFF",
   },
+  { name: "Primary surface", token: "--primary-surface", hex: "#F1EFFF" },
+  { name: "Primary border", token: "--primary-border", hex: "#CEC5F8" },
   { name: "Text (ink)", token: "--foreground", hex: "#17171A", fg: "#FFFFFF" },
   {
     name: "Muted text",
@@ -358,7 +360,7 @@ const DARK_COLORS: Array<Swatch> = [
   { name: "Border", token: "--border", hex: "#23262E" },
   { name: "Text (ink)", token: "--foreground", hex: "#ECEDEF" },
   { name: "Muted text", token: "--muted-foreground", hex: "#9A9DA6" },
-  { name: "Primary (lifted)", token: "--primary", hex: "#3D6BE5" },
+  { name: "Primary (lifted)", token: "--primary", hex: "#6556D9" },
   { name: "Destructive", token: "--destructive", hex: "#E5484D" },
   { name: "Green fill", token: "--status-green-bg", hex: "#0F2E22" },
   { name: "Amber fill", token: "--status-amber-bg", hex: "#33240B" },
@@ -466,27 +468,30 @@ function DesignSystemPage() {
               <h1 className="font-heading text-3xl font-semibold tracking-tight">
                 Convoke design system
               </h1>
-              <p className="container-reading mt-2 text-sm text-muted-foreground">
-                Every token, primitive, and app pattern in one place. Authored
-                light-first — light is the default everywhere, dark is an
-                organizer opt-in scoped to the app. The chrome is neutral — every grey is chroma ≤ 2, so
-                nothing but the data carries colour — and Convoke blue{" "}
-                <code className="font-mono">#2F5CE0</code> is permitted in
-                exactly five places: primary buttons, links, focus rings, the
-                active nav item, and{" "}
-                <code className="font-mono">--chart-1</code>. Controls are 40px
-                (<code className="font-mono">--control-h</code>), compact
-                controls 36px, table rows 44px; 8px radii on controls, 12px on
-                cards. Components are shadcn on Base UI — always extend these
-                rather than hand-rolling new ones.
+              <p className="container-reading mt-2 text-base leading-relaxed text-muted-foreground">
+                Convoke's visual language for event teams. A distinctive indigo
+                identity, clear typography, calm neutral surfaces and
+                accessible controls support a consistent experience across the
+                organizer, speaker and public event applications.
               </p>
+              <div className="mt-6 grid overflow-hidden rounded-2xl border border-border bg-card sm:grid-cols-[1.4fr_1fr]">
+                <div className="flex min-h-44 flex-col justify-between bg-primary p-6 text-primary-foreground">
+                  <Logo size="xl" variant="plain" className="[&_[data-slot=logo-mark]]:text-white [&_[data-slot=wordmark]]:text-white" />
+                  <p className="max-w-sm font-heading text-2xl font-semibold tracking-tight">Bring your entire event together.</p>
+                </div>
+                <div className="flex flex-col justify-center gap-4 p-6">
+                  <div><p className="text-xs font-medium text-muted-foreground">Brand color</p><p className="mt-1 font-mono text-sm">#5145CD</p></div>
+                  <div><p className="text-xs font-medium text-muted-foreground">Typography</p><p className="mt-1 text-sm">Instrument Sans / Inter</p></div>
+                  <div><p className="text-xs font-medium text-muted-foreground">Control / card radius</p><p className="mt-1 text-sm">8px / 12px</p></div>
+                </div>
+              </div>
             </div>
 
             {/* ------------------------------------------- BRAND & ASSETS */}
             <Section
               id="brand"
               title="Brand & assets"
-              description="The logomark is an abstract agenda: a time rail plus three session blocks, four rounded rectangles and nothing else. Geometry lives in src/components/brand/assets.ts, so this page, the app chrome, and every download below are generated from one source. Everything here is produced client-side — no asset files to keep in sync."
+              description="Four converging forms express the people who bring an event together. The central diamond creates a distinctive silhouette at favicon scale, and the mark works on light, dark and brand-colored surfaces. Every download uses the same vector geometry as the app."
             >
               <Sample label="Logo variants — on every surface, with downloads">
                 <Tabs
@@ -783,8 +788,8 @@ function DesignSystemPage() {
                 stays neutral, elevation still reads upward (the page is the
                 darkest surface, cards step up), colour still carries data, and
                 the accent is <em>lifted</em> rather than changed —{" "}
-                <code className="font-mono">#2F5CE0</code> →{" "}
-                <code className="font-mono">#3D6BE5</code>, which keeps white
+                <code className="font-mono">#5145CD</code> →{" "}
+                <code className="font-mono">#6556D9</code>, which keeps white
                 button text at AA.
               </p>
               {/* Rendered inside `.dark` so the cards themselves demonstrate
@@ -798,14 +803,14 @@ function DesignSystemPage() {
             <Section
               id="typography"
               title="Typography"
-              description="Inter Variable, deliberately — the boring font. It is the most legible, least fashionable interface typeface there is, which is exactly what a tool for non-technical event producers needs. Character comes from tighter tracking on headings, not from a second family."
+              description="Instrument Sans brings a distinctive, contemporary voice to headings and the wordmark. Inter Variable keeps tables, forms and long-form interface text comfortable to read."
             >
               <Sample label="Specimen">
                 <p className="font-heading text-5xl font-semibold tracking-tight">
                   Convoke
                 </p>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Inter Variable · headings at{" "}
+                  Instrument Sans · headings at{" "}
                   <code className="font-mono">font-heading tracking-tight</code>
                 </p>
                 <Separator className="my-5" />
@@ -1008,7 +1013,7 @@ function DesignSystemPage() {
             <Section
               id="buttons"
               title="Buttons"
-              description="Primary blue for the one action that matters on a screen; outline for secondary; ghost inside tables and toolbars."
+              description="Primary indigo for the one action that matters on a screen; outline for secondary; ghost inside tables and toolbars."
             >
               <Sample label="Variants">
                 <div className="flex flex-wrap items-center gap-2">
@@ -1168,7 +1173,7 @@ function DesignSystemPage() {
             <Section
               id="status"
               title="Status pills"
-              description="Identical wording organizer-side and speaker-side. Green = will speak, amber = undecided, red = declined, gray = draft/withdrawn — and Active/Scheduled are neutral, because blue means clickable now. The DEFAULT is variant=&quot;dot&quot;: a coloured dot plus a plain ink label, which is what tables and detail panes render. variant=&quot;pill&quot; is the filled version, kept for the places where emphasis is the message — queue banners and drawer headers — where queue states also carry a ring because they are staged, not committed."
+              description="Identical wording organizer-side and speaker-side. Green = will speak, amber = undecided, red = declined, gray = draft/withdrawn — and Active/Scheduled are neutral, because indigo means clickable. The DEFAULT is variant=&quot;dot&quot;: a coloured dot plus a plain ink label, which is what tables and detail panes render. variant=&quot;pill&quot; is the filled version, kept for the places where emphasis is the message — queue banners and drawer headers — where queue states also carry a ring because they are staged, not committed."
             >
               <Sample label="Submission pipeline">
                 <div className="flex flex-wrap items-center gap-2">

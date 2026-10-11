@@ -8,7 +8,8 @@ import {
 import { copyText } from "@/lib/clipboard"
 import { cn } from "@/lib/utils"
 import {
-  MARK_RECTS,
+  MARK_PATH,
+  MARK_ROTATIONS,
   MARK_VIEWBOX,
   WORDMARK,
   brandSvg,
@@ -27,11 +28,9 @@ import {
 /**
  * Convoke brand mark.
  *
- * The logomark is an abstract agenda: a solid time rail on the left with three
- * session blocks of varying length beside it. It is built from four rounded
- * rectangles only (geometry lives in `assets.ts` so the React component and the
- * downloadable SVG/PNG assets never drift), so it stays legible down to 16px,
- * and it paints in `currentColor` so it inherits the surface it sits on.
+ * Four rounded forms converge on a center, representing speakers, organizers,
+ * reviewers, and sponsors coming together around an event. The same geometry
+ * powers the downloadable SVG and PNG assets.
  *
  * - `LogoMark` — the mark alone (`plain` or `boxed`).
  * - `Wordmark` — the "Convoke" wordmark alone.
@@ -134,7 +133,7 @@ export interface LogoMarkProps
   extends React.ComponentProps<"span">, BrandMenuProps {
   /** Pixel size of the mark (the box, when boxed). Default 28. */
   size?: number
-  /** `boxed` = white mark on a primary-blue rounded square. */
+  /** `boxed` = white mark on a primary-indigo rounded square. */
   variant?: "plain" | "boxed"
 }
 
@@ -145,7 +144,7 @@ export function LogoMark({
   className,
   ...props
 }: LogoMarkProps) {
-  const glyph = Math.round(size * (variant === "boxed" ? 0.62 : 1))
+  const glyph = Math.round(size * (variant === "boxed" ? 0.70 : 1))
 
   return (
     <BrandMenu disabled={disableBrandMenu}>
@@ -171,16 +170,12 @@ export function LogoMark({
           aria-hidden
           focusable="false"
         >
-          {MARK_RECTS.map((rect, index) => (
-            <rect
-              key={index}
-              x={rect.x}
-              y={rect.y}
-              width={rect.width}
-              height={rect.height}
-              rx={rect.rx}
+          {MARK_ROTATIONS.map((rotation) => (
+            <path
+              key={rotation}
+              d={MARK_PATH}
+              transform={`rotate(${rotation} 12 12)`}
               fill="currentColor"
-              opacity={rect.opacity}
             />
           ))}
         </svg>

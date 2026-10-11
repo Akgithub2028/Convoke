@@ -170,7 +170,7 @@ export function retryDelayForAttempt(
 /** The one call-to-action button shared by every platform email. */
 function emailButton(url: string, label: string): string {
   return (
-    `<p><a href="${escapeHtml(url)}" style="display:inline-block;background:#2F5CE0;color:#fff;` +
+    `<p><a href="${escapeHtml(url)}" style="display:inline-block;background:#5145CD;color:#fff;` +
     `padding:10px 18px;border-radius:8px;text-decoration:none">${escapeHtml(label)}</a></p>`
   )
 }

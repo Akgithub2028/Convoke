@@ -153,14 +153,14 @@ const MINIATURE = {
     card: "#ffffff",
     line: "#eaeaec",
     ink: "#d4d4d8",
-    accent: "#2f5ce0",
+    accent: "#5145CD",
   },
   dark: {
     page: "#0b0d12",
     card: "#12141a",
     line: "#23262e",
     ink: "#2c303a",
-    accent: "#3d6be5",
+    accent: "#6556D9",
   },
 } as const
 

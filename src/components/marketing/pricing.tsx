@@ -1,8 +1,6 @@
 import { Link } from "@tanstack/react-router"
 import { RiCheckLine, RiGithubFill } from "@remixicon/react"
 
-import { SupportButton } from "@/components/marketing/support-button"
-
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
@@ -36,14 +34,6 @@ const CLOUD_POINTS = [
   "No credit card, no sales call",
 ]
 
-const WINNER_POINTS = [
-  "One time. Not a subscription.",
-  "Bragging rights (non-transferable)",
-]
-
-/** Stripe Checkout link for the optional support card. */
-const STRIPE_CHECKOUT_URL = "https://example.com/retired-checkout"
-
 export function Pricing() {
   return (
     <MarketingSection id={SECTION_IDS.pricing} tone="muted">
@@ -53,8 +43,8 @@ export function Pricing() {
         description="You get every feature whichever way you run it. No seats, no tiers, nobody to call."
       />
 
-      {/* Three flat cells in one bordered container — the house plan table. */}
-      <div className="mx-auto mt-12 grid max-w-5xl gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
+      {/* Two flat cells in one bordered container — the house plan table. */}
+      <div className="mx-auto mt-12 grid max-w-5xl gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
         <PlanCard
           name="Self-host"
           price="$0"
@@ -85,21 +75,6 @@ export function Pricing() {
             <Link to="/login" className={buttonVariants({ size: "lg", className: "w-full" })}>
               Get started free
             </Link>
-          }
-        />
-
-        <PlanCard
-          name="Support Convoke"
-          price="optional support"
-          cadence="one time, voluntary"
-          summary="Optional support for the open-source project."
-          points={WINNER_POINTS}
-          action={
-            <SupportButton
-              variant="outline"
-              checkoutUrl={STRIPE_CHECKOUT_URL}
-              className="w-full"
-            />
           }
         />
       </div>

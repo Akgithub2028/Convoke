@@ -11,7 +11,6 @@ import {
   EXTERNAL_LINK_PROPS,
   GITHUB_URL,
   SECTION_IDS,
-  SESSIONBOARD_URL,
 } from "@/components/marketing/links"
 
 const STATS = [
@@ -19,9 +18,6 @@ const STATS = [
   { value: "100%", label: "Of the source, in the open" },
   { value: "$0", label: "Self-host or cloud beta" },
 ]
-
-const PROSE_LINK_CLASS =
-  "rounded-sm font-medium text-foreground underline underline-offset-4 outline-none hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50"
 
 /**
  * The story band, in the manifesto layout: an oversized headline holding the
@@ -43,23 +39,12 @@ export function OpenSource() {
 
         <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
           <p>
-            Software for running a call for papers has always been sold the
-            same way. Tools like{" "}
-            <a
-              href={SESSIONBOARD_URL}
-              {...EXTERNAL_LINK_PROPS}
-              className={PROSE_LINK_CLASS}
-            >
-              Sessionboard
-            </a>{" "}
-            start with a sales call, cost five figures a year, and most teams
-            use a fraction of what they pay for.
+            Event teams deserve tools that are easy to adopt and easy to own.
+            Convoke makes every part of speaker and program management
+            available in an open platform.
           </p>
           <p>
-            Convoke does the same jobs, free and in the open — rebuilt to be
-            simple enough to use without training, and fast enough that you
-            never wait for it. The code, the design system and the build log
-            are all public.
+            Run Convoke on your own infrastructure or get started with the hosted beta. Your event data, workflows, and integrations stay yours.
           </p>
 
           <div className="flex flex-wrap gap-2.5 pt-2">

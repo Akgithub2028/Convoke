@@ -4,6 +4,7 @@ import { RiExternalLinkLine } from "@remixicon/react"
 import { buttonVariants } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { EXTERNAL_LINK_PROPS } from "@/components/marketing/links"
+import { publicApiOrigin } from "@/lib/deployment-urls"
 
 /**
  * Scalar's interactive API reference, mounted client-side from their standalone
@@ -76,6 +77,7 @@ export function ScalarReference({ specUrl }: { specUrl: string }) {
       try {
         instance = window.Scalar.createApiReference(mountRef.current, {
           url: specUrl,
+          servers: [{ url: publicApiOrigin(), description: "Current deployment" }],
           // Our own tokens are light-only; keep the reader in step (RULES.md 3).
           forceDarkModeState: "light",
           darkMode: false,

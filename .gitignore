@@ -22,10 +22,6 @@ todos.json
 
 # convex
 !.env.example
-# Public build-time config for production deploys (no secrets) — see the file header.
-!.env.production
-# Same, for the convoke.vercel.app staging Worker (deploy-dev.yml).
-!.env.staging
 tests/e2e/.auth/
 tests/e2e/.results/
 playwright-report/
@@ -46,3 +42,7 @@ playwright-report/
 
 # prompt-extractor incremental cache (regenerable)
 .cache/
+
+.vercel/
+.convex/
+test-results/

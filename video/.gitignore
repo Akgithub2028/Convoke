@@ -21,3 +21,9 @@ capture/recon*.mjs
 capture/qa/
 capture/qa2/
 capture/sheets/
+
+# Regenerate campaign footage with capture scripts before rendering a new cut.
+public/captures/
+public/clips/
+public/audio/vo/reveal.mp3
+public/audio/vo/close.mp3

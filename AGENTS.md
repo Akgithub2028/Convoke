@@ -12,7 +12,7 @@ Convex agent skills for common tasks can be installed by running
 
 <!-- convex-ai-end -->
 
-# Sessionboard OSS — Agent Context Hub
+# Convoke — Agent Context Hub
 
 Convoke is an open-source event management platform for event-production professionals. Prioritize simple workflows, speed, accessibility, and reliable organizer and speaker experiences.
 
@@ -99,7 +99,10 @@ portal accounts are nice-to-have. Airtable read-only is fine (bonus, not core) �
   never labelled "speaker". The SPEAKER profile (bio, headshot, links) exists only in
   `/portal`: a contact who presents nothing is sent from `/portal` to `/sponsor`; one
   who presents (their own proposal or a company session they're on) is both, and
-  switches from the account menu (`portalModeFor`). A sponsor contact is ALWAYS a protected identity in
+  switches from the account menu (`portalModeFor`). Sponsor sessions answer the event's
+  CFP questions (primary form, or the one picked in Settings → Event details → Sponsor
+  portal) minus file questions, and ignore the form's close date. Tiers and company
+  fields are set up in Settings → Fields & options. A sponsor contact is ALWAYS a protected identity in
   `submit.identify` (their token opens the whole company). Asked for by Kelsey (AI
   Engineer ops) on 2026-10-10 — see `docs/reference/sponsors-cross-analysis.md`.
 
@@ -164,43 +167,27 @@ said so repeatedly — plus simplicity. Copy the structure, cut the clutter.**
 pnpm typecheck && pnpm lint && pnpm build
 ```
 
-`pnpm preview` builds and serves the real Worker via Wrangler — a passing build does NOT
-prove the Worker boots; check both. Every flow must work via ordinary links/forms/buttons
+Preview the production build locally before deployment. Every flow must work via ordinary links/forms/buttons
 (the test user is a browser agent).
 
-## CI/CD (release model)
+## Deployment
 
-- **`main` is the canonical dev branch; `master` mirrors it for now** (local sessions
-  may keep pushing `master` — CI triggers on both; push both when convenient:
-  `git push origin master master:main`). `prod` is the release branch.
-- **CI (`.github/workflows/ci.yml`) on every push/PR runs `verify`:** typecheck ·
-  lint · OpenAPI drift · unit tests (~4 min). The complete Playwright **e2e flows
-  suite** (hermetic: anonymous local Convex backend on 127.0.0.1:3210, seeded via
-  `seed:setup`, no cloud data touched, no mail ever sent — no RESEND key) runs only
-  on promotes to `prod` and on manual `workflow_dispatch` — not on every commit.
-- **Green verify on `main`/`master` auto-deploys staging → https://convoke.vercel.app**
-  (`deploy-dev.yml`, Worker `convoke-dev`, built from `.env.staging` against the
-  dev Convex deployment — a separate environment from prod's Convex; the backend
-  itself is pushed by local `convex dev` sessions, staging deploys the Worker).
-- **Promote to production:** `git push origin main:prod` (or `master:prod`). The push
-  runs verify + the full e2e suite (4 parallel shards, each with its own local
-  backend, side by side with verify — ~5 min), and only then `deploy.yml` ships
-  Convex prod → build → Worker → smoke (~1 min). To release without the e2e wait, put
-  `[skip-gate]` in the promote's head commit message (verify still gates); manual
-  `workflow_dispatch` on Deploy skips CI entirely and is the emergency escape hatch.
+Convoke is configured for TanStack Start on Vercel with Convex as its backend.
+Use the environment variables in `.env.example` and deploy the backend to a
+dedicated Convex project. Run typecheck, lint, build, and the test suite before release.
+The repository is intended to live at github.com/Akgithub2028/Convoke.
 
 ## Stack facts
 
 TanStack Start v1 + Convex + shadcn/ui on **Base UI (not Radix — no react-hook-form
-`form` component; use `field.tsx`)** + Cloudflare Workers via `@cloudflare/vite-plugin`.
+`form` component; use `field.tsx`)** + Vercel via Nitro.
 Routes in `src/routes` (file-based; never edit `routeTree.gen.ts`). Convex wired through
 `@convex-dev/react-query` in `src/router.tsx`. Add UI components with
 `pnpm dlx shadcn@latest add <name>`.
 
 ## Working agreements
 
-- Commit and push incrementally to GitHub (`main` is canonical; `master` mirrors it —
-  `git push origin master master:main`). **Never add a Claude co-author trailer.**
+- Push to GitHub only with explicit approval from Aayaann. Never add a co-author trailer.
 - Keep this file updated when decisions, learnings, or scope changes land.
 - Deep specs live in `docs/`; this file holds only the always-needed facts.
 - Keep the existing sanitized prompt archive. Regenerate personal session records only when explicitly requested. Commit and push changes only when authorized.

@@ -30,6 +30,8 @@ export default defineConfig({
   webServer: {
     command: `pnpm exec vite dev --host 127.0.0.1 --port ${e2ePort}`,
     url: e2eBaseUrl,
+    // Loopback-only E2E server: allow synthetic edge IPs in the auth proxy tests.
+    env: { NITRO_DEV_ACCESS_CONTROL: "false" },
     reuseExistingServer: process.env.SB_E2E_REUSE_SERVER !== "0",
     timeout: process.env.CI ? 240_000 : 60_000,
   },

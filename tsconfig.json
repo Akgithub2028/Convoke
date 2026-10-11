@@ -8,7 +8,7 @@
   ],
   // The launch-video package (video/) is self-contained with its own deps and
   // tsconfig — CI has no Remotion node_modules, so the app must not compile it.
-  "exclude": ["node_modules", "video"],
+  "exclude": ["node_modules", "video", ".vercel", ".output", ".convex", "dist"],
   "compilerOptions": {
     "target": "ES2022",
     "jsx": "react-jsx",

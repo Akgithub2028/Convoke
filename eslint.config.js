@@ -52,7 +52,12 @@ export default [
     },
   },
   {
-    ignores: ["video/**", 
+    ignores: [
+      "video/**",
+      ".vercel/**",
+      ".output/**",
+      "dist/**",
+      ".convex/**",
       "eslint.config.js",
       ".prettierrc",
       "convex/_generated/**",

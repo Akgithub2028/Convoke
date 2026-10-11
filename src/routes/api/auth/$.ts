@@ -23,10 +23,12 @@ async function forward(request: Request): Promise<Response> {
   headers.delete("connection")
   // The one deliberate difference from the library: no plain x-forwarded-host.
   headers.delete("x-forwarded-host")
-  // Preserve Cloudflare's canonical client address for Better Auth's durable
+  // Preserve the hosting provider's canonical client address for Better Auth's durable
   // rate limiter. Always overwrite (or remove) the application-owned bridge
   // header so a browser cannot choose its own rate-limit identity.
-  const clientIp = headers.get("cf-connecting-ip")
+  const clientIp = process.env.VERCEL === "1"
+    ? headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim()
+    : headers.get("cf-connecting-ip")
   if (clientIp) headers.set("x-convoke-client-ip", clientIp)
   else headers.delete("x-convoke-client-ip")
   headers.set("accept-encoding", "application/json")
@@ -42,7 +44,7 @@ async function forward(request: Request): Promise<Response> {
     headers,
     redirect: "manual",
     body: request.body,
-    // @ts-expect-error — required for streaming bodies in workerd, absent from lib.dom types
+    // @ts-expect-error — required for streaming request bodies in Node.js, absent from lib.dom types
     duplex: "half",
   })
 }

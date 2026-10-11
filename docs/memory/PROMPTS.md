@@ -494,7 +494,7 @@ OK U r on it, finishing all open tasks?
 
 #### `#59` · 1.59 · `2026-08-11T11:50:32.810Z` · 11 Aug 2026, 13:50:32 Europe/Belgrade · +1m
 
-https://example.com/retired-checkout there u go Stripe Payment for 10k
+[retired checkout link] there u go Stripe Payment for 10k
 
 #### `#60` · 1.60 · `2026-08-11T11:52:13.910Z` · 11 Aug 2026, 13:52:13 Europe/Belgrade · +2m · 📎 image
 

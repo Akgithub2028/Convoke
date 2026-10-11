@@ -18,7 +18,7 @@ export const Route = createFileRoute("/docs/self-host")({
   }),
 })
 
-const RUN_LOCALLY = `git clone https://github.com/Akgithub2028/Convoke
+const RUN_LOCALLY = `git clone https://github.com/Akgithub2028/Convoke convoke
 cd convoke
 pnpm install`
 
@@ -27,7 +27,8 @@ const PROVISION = `pnpm dev:setup   # signs you in to Convex and provisions a fr
 const START = `pnpm dev                          # http://localhost:3000
 pnpm exec convex run seed:setup   # optional: demo event + organizer login`
 
-const DEPLOY = `pnpm deploy   # Convex backend + Cloudflare Workers frontend`
+const DEPLOY = `pnpm exec convex deploy
+npx vercel --prod`
 
 /** Everything optional. The app runs without a single one of them. */
 const ENV = [
@@ -73,7 +74,7 @@ function Page() {
           <CodeSnippet value={START} title="Terminal" successMessage="Copied" />
         </Step>
 
-        <Step title="Deploy when you are ready. One command pushes the Convex backend and the Cloudflare Workers frontend.">
+        <Step title="Deploy when you are ready. Deploy Convex, then import the repository into Vercel or use its CLI. Set the VITE_CONVEX_URL, VITE_CONVEX_SITE_URL and VITE_SITE_URL variables first.">
           <CodeSnippet value={DEPLOY} title="Terminal" successMessage="Copied" />
         </Step>
       </Steps>

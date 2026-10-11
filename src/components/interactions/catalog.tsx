@@ -1047,7 +1047,7 @@ function Data() {
 const PHOTO =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F5CE0"/><stop offset="1" stop-color="#7D9BF2"/></linearGradient></defs><rect width="640" height="400" fill="url(#g)"/><circle cx="480" cy="110" r="70" fill="#ffffff" fill-opacity="0.18"/><rect x="60" y="250" width="220" height="16" rx="8" fill="#ffffff" fill-opacity="0.45"/><rect x="60" y="286" width="140" height="12" rx="6" fill="#ffffff" fill-opacity="0.3"/></svg>`
+    `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5145CD"/><stop offset="1" stop-color="#7D9BF2"/></linearGradient></defs><rect width="640" height="400" fill="url(#g)"/><circle cx="480" cy="110" r="70" fill="#ffffff" fill-opacity="0.18"/><rect x="60" y="250" width="220" height="16" rx="8" fill="#ffffff" fill-opacity="0.45"/><rect x="60" y="286" width="140" height="12" rx="6" fill="#ffffff" fill-opacity="0.3"/></svg>`
   )
 
 const BLUR_PLACEHOLDER =

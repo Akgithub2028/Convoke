@@ -1,9 +1,12 @@
 {
-  "name": "video",
+  "name": "convoke-video",
   "version": "1.0.0",
-  "description": "My Remotion video",
-  "repository": {},
-  "license": "UNLICENSED",
+  "description": "Convoke product video production source",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Akgithub2028/Convoke.git"
+  },
+  "license": "MIT",
   "private": true,
   "dependencies": {
     "@remotion/cli": "4.0.508",
