@@ -868,3 +868,9 @@ remove the self-host pricing card and source promotion, keep the product guides,
 and show the planned hosted price at $29/month per workspace. The demo remains
 free and checkout is not yet implemented. The repository's existing license
 terms are unaffected by the public positioning update.
+
+Aayaann subsequently asked to restore a discreet GitHub source icon in the
+landing footer and offer self-hosting alongside the planned paid cloud plan.
+The source icon links to the public repository. The self-host card links to
+its setup guide, while the cloud card is marked Coming soon and offers the free
+demo as its available action.

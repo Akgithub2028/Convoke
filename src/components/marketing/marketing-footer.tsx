@@ -1,10 +1,13 @@
 import { Link } from "@tanstack/react-router"
+import { RiGithubFill } from "@remixicon/react"
 
 import { Logo } from "@/components/brand/logo"
 import {
   DEMO_CFP_URL,
   DEMO_PORTAL_URL,
   DEMO_PROGRAM_URL,
+  EXTERNAL_LINK_PROPS,
+  GITHUB_URL,
   SECTION_IDS,
 } from "@/components/marketing/links"
 
@@ -108,6 +111,15 @@ export function MarketingFooter() {
 
         <div className="mt-12 flex flex-col gap-4 border-t border-background/10 pt-7 text-sm text-background/55 lg:flex-row lg:items-center lg:justify-between">
           <p>&copy; {new Date().getUTCFullYear()} Convoke.</p>
+          <a
+            href={GITHUB_URL}
+            {...EXTERNAL_LINK_PROPS}
+            aria-label="View source on GitHub"
+            title="View source on GitHub"
+            className={`${LINK_CLASS} inline-flex size-9 items-center justify-center self-start lg:self-auto`}
+          >
+            <RiGithubFill size={20} aria-hidden />
+          </a>
         </div>
       </div>
     </footer>

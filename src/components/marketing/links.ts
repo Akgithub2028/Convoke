@@ -15,6 +15,7 @@ export const PRODUCT_NAME = "Convoke"
 export const PRODUCT_APP_HOST = new URL(import.meta.env.VITE_SITE_URL || "https://convoke-gray.vercel.app").host
 export const PRODUCT_SITE_HOST = PRODUCT_APP_HOST
 
+export const GITHUB_URL = "https://github.com/Akgithub2028/Convoke"
 export const SESSIONBOARD_URL = "https://www.sessionboard.com"
 
 /**

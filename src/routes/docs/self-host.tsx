@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router"
 import { Callout, DocArticle, DocLink, Step, Steps } from "@/components/docs/doc-primitives"
 import { CodeSnippet } from "@/components/settings/code-snippet"
 import { Badge } from "@/components/ui/badge"
+import { GITHUB_URL } from "@/components/marketing/links"
 
 export const Route = createFileRoute("/docs/self-host")({
   component: Page,
@@ -18,7 +19,8 @@ export const Route = createFileRoute("/docs/self-host")({
   }),
 })
 
-const RUN_LOCALLY = `cd convoke
+const RUN_LOCALLY = `git clone ${GITHUB_URL} convoke
+cd convoke
 pnpm install`
 
 const PROVISION = `pnpm dev:setup   # signs you in to Convex and provisions a free backend`
@@ -58,10 +60,10 @@ function Page() {
   return (
     <DocArticle
       title="Self-host"
-      lead="Convoke runs on a Convex backend. Follow these steps from your local project checkout."
+      lead="Convoke runs on a Convex backend. Follow these steps to set up your own instance."
     >
       <Steps>
-        <Step title="Open your local checkout and install dependencies.">
+        <Step title="Clone the project and install dependencies.">
           <CodeSnippet value={RUN_LOCALLY} title="Terminal" successMessage="Copied" />
         </Step>
 

@@ -3593,3 +3593,9 @@ Removed repository links and open-source promotion from marketing, shared SEO,
 the product documentation shell and public API reference contact. `/get` now
 leads to the product. Simplified the pricing section to the planned $29/month
 hosted workspace and kept the free live demo accessible from the hero and footer.
+
+The hosted landing update (790a672) deployed successfully and all 15 production
+smoke checks passed. On Aayaann's follow-up, restored a single footer GitHub icon,
+a $0 software-cost self-host plan with setup instructions, and a $29/month cloud
+plan explicitly marked Coming soon. The free live demo remains the cloud card's
+available action.

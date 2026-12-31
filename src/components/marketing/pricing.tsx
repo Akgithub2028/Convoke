@@ -3,13 +3,20 @@ import { RiCheckLine } from "@remixicon/react"
 
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
-import { buttonVariants } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import {
   DISPLAY_HEADING,
   MarketingSection,
   SectionIntro,
 } from "@/components/marketing/section"
 import { SECTION_IDS } from "@/components/marketing/links"
+import { DEMO_MODE } from "@/lib/demo-mode"
+
+const SELF_HOST_POINTS = [
+  "Access the complete product code",
+  "Run on your own infrastructure",
+  "Manage your own data and configuration",
+]
 
 const CLOUD_POINTS = [
   "Manage events, submissions and speakers in one place",
@@ -22,23 +29,41 @@ export function Pricing() {
     <MarketingSection id={SECTION_IDS.pricing} tone="muted">
       <SectionIntro
         align="center"
-        title="Simple cloud pricing"
-        description="One hosted workspace for your event team. Explore the product with the free live demo."
+        title="Choose how you run Convoke"
+        description="Run it yourself today or use our managed cloud service when it launches."
       />
 
-      <div className="mx-auto mt-12 grid max-w-lg overflow-hidden rounded-2xl border border-border bg-border">
+      <div className="mx-auto mt-12 grid max-w-5xl gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
+        <PlanCard
+          name="Self-host"
+          price="$0"
+          cadence="software cost"
+          summary="Deploy Convoke on your own infrastructure and manage your hosting costs."
+          points={SELF_HOST_POINTS}
+          action={
+            <Link to="/docs/self-host" className={buttonVariants({ variant: "outline", size: "lg", className: "w-full" })}>
+              Self-hosting guide
+            </Link>
+          }
+        />
         <PlanCard
           featured
-          badge="Planned pricing"
+          badge="Coming soon"
           name="Cloud"
           price="$29"
           cadence="/ month per workspace"
-          summary="Hosted event management for your whole team. Billing is coming soon."
+          summary="Managed hosting for your entire event team. Planned launch pricing."
           points={CLOUD_POINTS}
           action={
-            <Link to="/login" className={buttonVariants({ size: "lg", className: "w-full" })}>
-              Get started
-            </Link>
+            DEMO_MODE ? (
+              <a href={`#${SECTION_IDS.demos}`} className={buttonVariants({ size: "lg", className: "w-full" })}>
+                Try the free demo
+              </a>
+            ) : (
+              <Button size="lg" disabled className="w-full">
+                Coming soon
+              </Button>
+            )
           }
         />
       </div>
