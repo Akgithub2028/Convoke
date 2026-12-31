@@ -186,7 +186,7 @@ pnpm test:flows    # Playwright — only the 16 end-to-end flow suites
 pnpm test:backend  # 585 live checks across 36 sections against a real Convex deployment
 ```
 
-Run `pnpm typecheck && pnpm lint && pnpm build` and the test suites before releases. Vercel can deploy the production branch automatically when connected to the repository.
+Every push and pull request runs typecheck, lint, OpenAPI drift and unit tests. The full 16-suite Playwright flow gate runs on pushes to `prod` and on manual CI dispatch, in four isolated local Convex shards. Vercel handles the frontend deployment from the connected production branch.
 
 ## License
 
