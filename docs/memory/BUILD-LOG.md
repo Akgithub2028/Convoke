@@ -3579,3 +3579,12 @@ local data, deployed Convex production (`uncommon-quail-792`), configured
 SITE_URL and a generated Better Auth secret, and seeded the demo successfully.
 Set Vercel production's two public Convex URLs, VITE_SITE_URL and VITE_DEMO_MODE.
 Fixed publicly visible links to the confirmed Vercel alias.
+
+Production deployment 4ee1ac5 passed all 15 live smoke checks, including
+verified demo organizer login, OAuth discovery and public routes. Live browser
+checks opened all nine core organizer modules, public CFP, speaker portal,
+sponsor portal and published program. Two React hydration warnings were traced
+to the year rollover across browser/server timezones in the marketing footer
+and ICU-specific whitespace in the CFP date range. Fixed both, added a focused
+regression test, corrected obsolete seeded CFP deadline copy without reseeding
+live data, and deployed the updated seed function to Convex production.

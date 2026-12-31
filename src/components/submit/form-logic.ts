@@ -238,7 +238,7 @@ export function formatDeadline(
     minute: "2-digit",
     timeZoneName: "short",
   }).format(timestamp)
-  return `${date} at ${time}`
+  return `${date} at ${time}`.replace(/\s+/gu, " ")
 }
 
 /** "October 12 – 14, 2026", or a single date when there's no end. */
@@ -257,7 +257,9 @@ export function formatEventDates(
     return formatter.format(startsAt)
   }
   try {
-    return formatter.formatRange(startsAt, endsAt)
+    // Node and browser ICU versions can use different Unicode spaces around
+    // the range separator. Normalize them before React hydrates the SSR text.
+    return formatter.formatRange(startsAt, endsAt).replace(/\s+/gu, " ")
   } catch {
     return `${formatter.format(startsAt)} – ${formatter.format(endsAt)}`
   }

@@ -120,7 +120,7 @@ export function MarketingFooter() {
         </div>
 
         <div className="mt-12 flex flex-col gap-4 border-t border-background/10 pt-7 text-sm text-background/55 lg:flex-row lg:items-center lg:justify-between">
-          <p>&copy; {new Date().getFullYear()} Convoke. MIT licensed.</p>
+          <p>&copy; {new Date().getUTCFullYear()} Convoke. MIT licensed.</p>
           <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-5">
             <a
               href={GITHUB_URL}

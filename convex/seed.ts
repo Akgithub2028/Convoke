@@ -1298,7 +1298,7 @@ export const run = internalMutation({
       externalTitle: "Call for Speakers",
       pageHeading: "Submit a talk",
       welcomeMessage:
-        "We're looking for practitioner talks: things you built, things that broke, and what you learned. You don't need to be a famous speaker — you need a real story and something the audience can use.\n\nThe call closes on 15 September 2026. You may submit up to three proposals, and you can save a draft and come back to it at any time.",
+        "We're looking for practitioner talks: things you built, things that broke, and what you learned. You don't need to be a famous speaker — you need a real story and something the audience can use.\n\nYou may submit up to three proposals, and you can save a draft and come back to it before the deadline shown above.",
       showWelcomeMessage: true,
       questions: [
         {
