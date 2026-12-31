@@ -3559,3 +3559,14 @@ Completed the Vercel-targeted build on Node 24 and verified the generated produc
 
 
 Product positioning cleanup: updated the README, requirements, verification documentation, source references and historical author identities. The existing 296-commit history and its timestamps are preserved locally.
+
+## 2027-01-01 — Vercel security-block repair
+
+Upgraded TanStack Start 1.168.42 → 1.170.3 with matching router, plugin,
+devtools, SSR query integration and React Query packages. Regenerated the lockfile
+with pnpm 10.32.1 on Node 24.17.0. Typecheck, lint, 444 unit tests and Vercel-targeted
+production build passed. The Vercel production preview returned 200 for the
+homepage and login, and 206 for a 100-byte launch video range. GitHub main at
+556e8b1 has identical application source and dependency files to the local base.
+Vercel CLI is signed out. Deployment needs the patched GitHub revision and
+public Convex endpoint settings on Vercel.

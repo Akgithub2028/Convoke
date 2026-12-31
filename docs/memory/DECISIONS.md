@@ -841,3 +841,12 @@ The brand uses an indigo (#5145CD) four-form convergence mark, Instrument Sans h
 ## Product positioning and local history cleanup
 
 Convoke is presented independently as an open-source event management platform. Remove prior launch-specific positioning and normalize the former automation author identities to Aayaann Kausar. Retain existing dates and commit topology. Publishing requires explicit approval.
+
+## 2027-01-01 — Vercel security patch
+
+Vercel blocks TanStack Start 1.168.42 because of CVE-2026-102989. Upgrade the
+matching TanStack Start/router package family and React Query to compatible
+stable versions, including Start 1.170.3 and start-server-core 1.170.1. Keep
+Vercel's vulnerability protection enabled and commit the regenerated pnpm lockfile.
+The SSR application requires its own public Convex endpoint environment variables,
+even when visitors only open the homepage.
