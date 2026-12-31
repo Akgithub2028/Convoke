@@ -2856,10 +2856,9 @@ function buildSpec(routes, examples, siteUrl, rewrites = []) {
         "",
         "Change the base URL and the event id, and keep your code. Their paths, their `x-access-token` header, their `filters`/`sort`/`expand` search bodies, their `results` + `pagination` envelope, their status enum, their `custom_fields[]` shape and their 4xx codes are all served as-is. What is additive on our side: `data` alongside `results`, snake_case *and* camelCase pagination, `value_raw` on every custom field, slugs as event references, and the endpoints their API does not have at all — event CRUD, forms, tasks, evaluation, participants and API-managed webhooks.",
       ].join("\n"),
-      license: { name: "MIT", identifier: "MIT" },
       contact: {
         name: "Convoke",
-        url: "https://github.com/Akgithub2028/Convoke",
+        url: "https://convoke-gray.vercel.app",
       },
     },
     servers: [

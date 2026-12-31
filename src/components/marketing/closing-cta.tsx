@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router"
-import { RiArrowRightLine, RiGithubFill } from "@remixicon/react"
+import { RiArrowRightLine } from "@remixicon/react"
 
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 import { DISPLAY_HEADING } from "@/components/marketing/section"
-import { EXTERNAL_LINK_PROPS, GITHUB_URL } from "@/components/marketing/links"
+import { SECTION_IDS } from "@/components/marketing/links"
+import { DEMO_MODE } from "@/lib/demo-mode"
 
 /**
  * The closing band. Attio ends the page on a full-bleed coloured block sitting
@@ -35,28 +36,22 @@ export function ClosingCta() {
           Ready to open your call for papers?
         </h2>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-pretty text-background/70">
-          Try the demo first, then run your own event on exactly the same code.
-          Free either way.
+          Bring your proposals, speakers and program together in one workspace.
         </p>
 
         <div className="mt-9 flex w-full flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center">
           <Link to="/login" className={buttonVariants({ size: "lg", className: "px-5" })}>
-            Get started free
+            Get started
             <RiArrowRightLine aria-hidden />
           </Link>
-          <a
-            href={GITHUB_URL}
-            {...EXTERNAL_LINK_PROPS}
-            className={buttonVariants({
-              variant: "outline",
-              size: "lg",
-              className:
-                "border-background/25 bg-transparent px-5 text-background hover:bg-background/10 hover:text-background",
-            })}
-          >
-            <RiGithubFill aria-hidden />
-            Read the source
-          </a>
+          {DEMO_MODE ? (
+            <a
+              href={`#${SECTION_IDS.demos}`}
+              className={buttonVariants({ variant: "outline", size: "lg", className: "border-background/25 bg-transparent px-5 text-background hover:bg-background/10 hover:text-background" })}
+            >
+              Try the live demo
+            </a>
+          ) : null}
         </div>
       </div>
     </section>

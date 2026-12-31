@@ -127,7 +127,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       {
         name: "description",
         content:
-          "Call for papers, agenda and speaker management in one fast, simple tool. Open-source event management for every team.",
+          "Call for papers, agenda and speaker management in one fast, simple tool. Event management for every team.",
       },
       { name: "theme-color", content: "#5145CD" },
       { property: "og:type", content: "website" },

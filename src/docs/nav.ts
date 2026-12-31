@@ -157,7 +157,7 @@ export const DOCS_NAV: Array<DocsNavGroup> = [
       {
         to: "/docs/self-host",
         title: "Self-host",
-        summary: "Clone it, provision a free backend, deploy your own.",
+        summary: "Install, provision a backend, deploy your own.",
         icon: RiServerLine,
       },
     ],

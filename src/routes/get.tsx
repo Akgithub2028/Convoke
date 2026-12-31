@@ -1,8 +1,8 @@
 import { createFileRoute, redirect } from "@tanstack/react-router"
 
-/** `/get` — straight redirect to the (now public) GitHub repo. */
+/** `/get` — direct visitors to the product. */
 export const Route = createFileRoute("/get")({
   beforeLoad: () => {
-    throw redirect({ href: "https://github.com/Akgithub2028/Convoke" })
+    throw redirect({ to: "/" })
   },
 })

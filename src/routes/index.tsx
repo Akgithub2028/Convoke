@@ -8,14 +8,13 @@ import { FeatureSections } from "@/components/marketing/feature-sections"
 import { PlatformSection } from "@/components/marketing/platform-section"
 import { Foundations } from "@/components/marketing/foundations"
 import { Pricing } from "@/components/marketing/pricing"
-import { OpenSource } from "@/components/marketing/open-source"
 import { ClosingCta } from "@/components/marketing/closing-cta"
 import { MarketingFooter } from "@/components/marketing/marketing-footer"
 import { PRODUCT_NAME } from "@/components/marketing/links"
 
 /** The one-line pitch used by every social/preview card for this page. */
 const SHARE_DESCRIPTION =
-  "Bring your speakers, proposals, reviews, and agenda together in one open-source event management platform."
+  "Bring your speakers, proposals, reviews, and agenda together in one event management platform."
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,7 +25,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Collect talks, review proposals, build the agenda, give every speaker a portal and send the emails — one fast, open-source event management platform.",
+          "Collect talks, review proposals, build the agenda, give every speaker a portal and send the emails — one fast event management platform.",
       },
       // The root sets site-wide defaults; the landing page is the one surface
       // that gets shared, so it overrides them with the positioning line
@@ -80,7 +79,6 @@ function LandingPage() {
         <PlatformSection />
         <Foundations />
         <Pricing />
-        <OpenSource />
         <ClosingCta />
       </main>
       <MarketingFooter />

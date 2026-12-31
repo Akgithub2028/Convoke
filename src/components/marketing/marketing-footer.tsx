@@ -1,16 +1,10 @@
 import { Link } from "@tanstack/react-router"
-import { RiGithubFill } from "@remixicon/react"
 
 import { Logo } from "@/components/brand/logo"
 import {
   DEMO_CFP_URL,
   DEMO_PORTAL_URL,
   DEMO_PROGRAM_URL,
-  EXTERNAL_LINK_PROPS,
-  GITHUB_ISSUES_URL,
-  GITHUB_LICENSE_URL,
-  GITHUB_README_URL,
-  GITHUB_URL,
   SECTION_IDS,
 } from "@/components/marketing/links"
 
@@ -24,7 +18,6 @@ interface FooterLink {
   /** Typed router destination, plain href, or an external URL. */
   to?: "/login" | "/design-system" | "/docs" | "/docs/api" | "/docs/mcp"
   href?: string
-  external?: boolean
 }
 
 interface FooterColumn {
@@ -51,7 +44,6 @@ const COLUMNS: Array<FooterColumn> = [
       { label: "Features", href: `#${SECTION_IDS.product}` },
       { label: "Developers", href: `#${SECTION_IDS.platform}` },
       { label: "Pricing", href: `#${SECTION_IDS.pricing}` },
-      { label: "The story", href: `#${SECTION_IDS.openSource}` },
     ],
   },
   {
@@ -60,10 +52,6 @@ const COLUMNS: Array<FooterColumn> = [
       { label: "Documentation", to: "/docs" },
       { label: "API reference", to: "/docs/api" },
       { label: "MCP server", to: "/docs/mcp" },
-      { label: "README", href: GITHUB_README_URL, external: true },
-      { label: "Source on GitHub", href: GITHUB_URL, external: true },
-      { label: "Report an issue", href: GITHUB_ISSUES_URL, external: true },
-      { label: "MIT license", href: GITHUB_LICENSE_URL, external: true },
     ],
   },
 ]
@@ -86,7 +74,7 @@ export function MarketingFooter() {
               className="[&_[data-slot=wordmark]]:text-background"
             />
             <p className="mt-4 text-sm leading-relaxed text-background/60">
-              Open-source software for your call for papers, your agenda and
+              Event management software for your call for papers, your agenda and
               your speakers.
             </p>
           </div>
@@ -108,7 +96,6 @@ export function MarketingFooter() {
                       key={link.label}
                       href={link.href}
                       className={LINK_CLASS}
-                      {...(link.external ? EXTERNAL_LINK_PROPS : {})}
                     >
                       {link.label}
                     </a>
@@ -120,17 +107,7 @@ export function MarketingFooter() {
         </div>
 
         <div className="mt-12 flex flex-col gap-4 border-t border-background/10 pt-7 text-sm text-background/55 lg:flex-row lg:items-center lg:justify-between">
-          <p>&copy; {new Date().getUTCFullYear()} Convoke. MIT licensed.</p>
-          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-5">
-            <a
-              href={GITHUB_URL}
-              {...EXTERNAL_LINK_PROPS}
-              className={`${LINK_CLASS} inline-flex items-center gap-1.5`}
-            >
-              <RiGithubFill size={16} aria-hidden />
-              GitHub
-            </a>
-          </div>
+          <p>&copy; {new Date().getUTCFullYear()} Convoke.</p>
         </div>
       </div>
     </footer>

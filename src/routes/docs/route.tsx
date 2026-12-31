@@ -9,7 +9,6 @@ import {
   RiArrowLeftSLine,
   RiArrowRightSLine,
   RiExpandDiagonalLine,
-  RiGithubFill,
   RiMenu2Line,
 } from "@remixicon/react"
 
@@ -24,7 +23,6 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
-import { EXTERNAL_LINK_PROPS, GITHUB_URL } from "@/components/marketing/links"
 import { DOCS_NAV, docsNeighbours, docsPage, docsSection } from "@/docs/nav"
 import { cn } from "@/lib/utils"
 
@@ -78,14 +76,6 @@ function DocsLayout() {
             >
               Open the app
             </Link>
-            <a
-              href={GITHUB_URL}
-              {...EXTERNAL_LINK_PROPS}
-              className={buttonVariants({ variant: "outline", size: "sm", className: "max-sm:hidden" })}
-            >
-              <RiGithubFill size={16} aria-hidden />
-              GitHub
-            </a>
 
             <div className="lg:hidden">
               <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -111,14 +101,6 @@ function DocsLayout() {
                     <Link to="/app" className={buttonVariants({ size: "sm", className: "flex-1" })}>
                       Open the app
                     </Link>
-                    <a
-                      href={GITHUB_URL}
-                      {...EXTERNAL_LINK_PROPS}
-                      aria-label="Source on GitHub"
-                      className={buttonVariants({ variant: "outline", size: "icon-sm" })}
-                    >
-                      <RiGithubFill size={16} aria-hidden />
-                    </a>
                   </div>
                 </SheetContent>
               </Sheet>

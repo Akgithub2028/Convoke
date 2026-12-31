@@ -1,7 +1,7 @@
 import {
   RiCheckboxCircleLine,
   RiFlashlightLine,
-  RiServerLine,
+  RiLockLine,
   RiShieldKeyholeLine,
   RiTeamLine,
   RiTranslate2,
@@ -37,9 +37,9 @@ const FOUNDATIONS: Array<Foundation> = [
     icon: RiCheckboxCircleLine,
   },
   {
-    title: "Host it yourself",
-    description: "MIT licensed. Your servers, your rules.",
-    icon: RiServerLine,
+    title: "Workspace access",
+    description: "Keep events and team permissions organized.",
+    icon: RiLockLine,
   },
   {
     title: "Fast everywhere",

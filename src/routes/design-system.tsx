@@ -676,7 +676,7 @@ function DesignSystemPage() {
                 <div className="overflow-hidden rounded-lg ring-1 ring-foreground/10">
                   <img
                     src="/og-image.png"
-                    alt="Convoke — open-source speaker and program management"
+                    alt="Convoke — speaker and program management"
                     width={1200}
                     height={630}
                     className="block w-full"

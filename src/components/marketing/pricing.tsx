@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router"
-import { RiCheckLine, RiGithubFill } from "@remixicon/react"
+import { RiCheckLine } from "@remixicon/react"
 
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
@@ -9,29 +9,12 @@ import {
   MarketingSection,
   SectionIntro,
 } from "@/components/marketing/section"
-import {
-  EXTERNAL_LINK_PROPS,
-  GITHUB_URL,
-  SECTION_IDS,
-} from "@/components/marketing/links"
-
-/**
- * Pricing, the industry-standard shape — but every number on it is true.
- * Two ways to run the product, both free: self-host the MIT-licensed repo, or
- * use the hosted version while it's in beta. No invented paid tiers, no
- * feature gates — a single generous free framing done properly beats a made-up
- * plan table.
- */
-const SELF_HOST_POINTS = [
-  "Every feature. There are no tiers.",
-  "MIT licensed — fork it, rebrand it, keep it",
-  "Your servers, your data",
-]
+import { SECTION_IDS } from "@/components/marketing/links"
 
 const CLOUD_POINTS = [
-  "The same code as the repo, hosted for you",
-  "Unlimited events, submissions and speakers",
-  "No credit card, no sales call",
+  "Manage events, submissions and speakers in one place",
+  "Access the full event workflow",
+  "Team collaboration in one workspace",
 ]
 
 export function Pricing() {
@@ -39,41 +22,22 @@ export function Pricing() {
     <MarketingSection id={SECTION_IDS.pricing} tone="muted">
       <SectionIntro
         align="center"
-        title="Free, either way"
-        description="You get every feature whichever way you run it. No seats, no tiers, nobody to call."
+        title="Simple cloud pricing"
+        description="One hosted workspace for your event team. Explore the product with the free live demo."
       />
 
-      {/* Two flat cells in one bordered container — the house plan table. */}
-      <div className="mx-auto mt-12 grid max-w-5xl gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
-        <PlanCard
-          name="Self-host"
-          price="$0"
-          cadence="forever"
-          summary="Run the whole thing on your own servers. Download it and go."
-          points={SELF_HOST_POINTS}
-          action={
-            <a
-              href={GITHUB_URL}
-              {...EXTERNAL_LINK_PROPS}
-              className={buttonVariants({ variant: "outline", size: "lg", className: "w-full" })}
-            >
-              <RiGithubFill aria-hidden />
-              Get it on GitHub
-            </a>
-          }
-        />
-
+      <div className="mx-auto mt-12 grid max-w-lg overflow-hidden rounded-2xl border border-border bg-border">
         <PlanCard
           featured
-          badge="Free while in beta"
+          badge="Planned pricing"
           name="Cloud"
-          price="$0"
-          cadence="while in beta"
-          summary="We host it for you. Sign up and run your event today."
+          price="$29"
+          cadence="/ month per workspace"
+          summary="Hosted event management for your whole team. Billing is coming soon."
           points={CLOUD_POINTS}
           action={
             <Link to="/login" className={buttonVariants({ size: "lg", className: "w-full" })}>
-              Get started free
+              Get started
             </Link>
           }
         />

@@ -33,7 +33,7 @@ function Page() {
             <Shot
               src="walkthrough/01-sign-up.png"
               alt="The Convoke sign-up card filled in with a name, email and password"
-              caption="No credit card, no trial clock — it is open source."
+              caption="Create an account and start setting up your event."
             />
             <p className="doc-prose">
               We email you a confirmation link. Until you open it, signing in

@@ -250,3 +250,5 @@ trail visible).
 
 
 31. **Convoke release setup:** Use the new repository and Vercel configuration. Rewrites of existing commit history must preserve author and committer timestamps and avoid additional commits.
+
+32. **Hosted positioning (2027-01-01):** Remove GitHub links and open-source positioning from the public landing page, browser demo and linked product documentation. Keep the free live demo prominent. Show planned cloud pricing at $29/month per workspace; payment implementation requires its own scope.

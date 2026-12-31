@@ -1,19 +1,20 @@
 import { Link } from "@tanstack/react-router"
-import { RiArrowRightLine, RiGithubFill } from "@remixicon/react"
+import { RiArrowRightLine } from "@remixicon/react"
 
 import { cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 import { TextReveal } from "@/components/interactions"
 import { HeroVideoShot } from "@/components/marketing/hero-video"
 import { DISPLAY_HEADING, GridBackdrop } from "@/components/marketing/section"
-import { EXTERNAL_LINK_PROPS, GITHUB_URL } from "@/components/marketing/links"
+import { SECTION_IDS } from "@/components/marketing/links"
+import { DEMO_MODE } from "@/lib/demo-mode"
 
 /**
  * The fold, composed the way Attio composes theirs (docs/memory/RULES.md #25):
- * a small announcement chip, one very large tight-tracked headline, ONE line of
+ * one very large tight-tracked headline, ONE line of
  * sub, two buttons, and then the real product filling the width beneath — all
  * sitting on a faint graph-paper wash. The old proof-point row said what the
- * chip and the pricing band already say, so it's gone (trim pass, 2026-08-11).
+ * pricing band already says, so it's gone (trim pass, 2026-08-11).
  *
  * The headline arrives word by word (`TextReveal`); the primary CTA is the
  * house flat button (press-depth retired — Aayaann, 2026-08-11: "looks a bit
@@ -27,20 +28,10 @@ export function Hero() {
 
       <div className="container-page relative">
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <a
-            href={GITHUB_URL}
-            {...EXTERNAL_LINK_PROPS}
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-[13px] font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            <span className="size-1.5 rounded-full bg-primary" aria-hidden />
-            Open source, MIT licensed
-            <RiArrowRightLine size={13} aria-hidden />
-          </a>
-
           <h1
             className={cn(
               DISPLAY_HEADING,
-              "mt-7 text-[2.5rem] leading-[1.02] text-balance sm:text-6xl lg:text-[4.25rem]"
+              "text-[2.5rem] leading-[1.02] text-balance sm:text-6xl lg:text-[4.25rem]"
             )}
           >
             <TextReveal text="From first proposal to final agenda." />{" "}
@@ -58,21 +49,17 @@ export function Hero() {
               to="/login"
               className={buttonVariants({ size: "lg", className: "px-5" })}
             >
-              Get started free
+              Get started
               <RiArrowRightLine aria-hidden />
             </Link>
-            <a
-              href={GITHUB_URL}
-              {...EXTERNAL_LINK_PROPS}
-              className={buttonVariants({
-                variant: "outline",
-                size: "lg",
-                className: "px-5",
-              })}
-            >
-              <RiGithubFill aria-hidden />
-              Star on GitHub
-            </a>
+            {DEMO_MODE ? (
+              <a
+                href={`#${SECTION_IDS.demos}`}
+                className={buttonVariants({ variant: "outline", size: "lg", className: "px-5" })}
+              >
+                Try the live demo
+              </a>
+            ) : null}
           </div>
         </div>
 

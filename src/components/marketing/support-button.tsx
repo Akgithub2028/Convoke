@@ -15,7 +15,7 @@ export interface SupportButtonProps extends Pick<
 }
 
 /**
- * Optional support link for the open-source product.
+ * Optional support link for the product.
  *
  * Once Aayaann pastes a Stripe Checkout link it becomes a real outbound link;
  * until then it stays clickable and explains itself with a toast instead of

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link } from "@tanstack/react-router"
-import { RiGithubFill, RiMenuLine } from "@remixicon/react"
+import { RiMenuLine } from "@remixicon/react"
 
 import { cn } from "@/lib/utils"
 import { Logo } from "@/components/brand/logo"
@@ -15,11 +15,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { Separator } from "@/components/ui/separator"
-import {
-  EXTERNAL_LINK_PROPS,
-  GITHUB_URL,
-  PRODUCT_NAME,
-} from "@/components/marketing/links"
+import { PRODUCT_NAME } from "@/components/marketing/links"
 
 const NAV_LINK_CLASS =
   "rounded-md px-2.5 py-1.5 text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
@@ -47,7 +43,7 @@ function useScrolledPast(offset: number) {
 
 /**
  * Sticky top bar, Attio-style: logo left, and on the right only the things
- * someone actually leaves the page for — docs, source, sign in, sign up. The
+ * someone actually leaves the page for — docs, sign in, sign up. The
  * page scrolls, so it carries no anchor links (Aayaann, 2026-08-11: a nav full of
  * jump links is slop). The bar is invisible over the hero and grows a hairline
  * + backdrop the moment the page moves.
@@ -82,14 +78,6 @@ export function MarketingNav() {
           <Link to="/docs" className={cn(NAV_LINK_CLASS, "hidden sm:block")}>
             Docs
           </Link>
-          <a
-            href={GITHUB_URL}
-            {...EXTERNAL_LINK_PROPS}
-            aria-label={`${PRODUCT_NAME} on GitHub`}
-            className={cn(NAV_LINK_CLASS, "hidden sm:inline-flex")}
-          >
-            <RiGithubFill size={18} aria-hidden />
-          </a>
           <Link
             to="/login"
             className={buttonVariants({
@@ -151,14 +139,6 @@ export function MarketingNav() {
                 >
                   Get started
                 </Link>
-                <a
-                  href={GITHUB_URL}
-                  {...EXTERNAL_LINK_PROPS}
-                  className={buttonVariants({ variant: "ghost", className: "mt-2 w-full" })}
-                >
-                  <RiGithubFill aria-hidden />
-                  GitHub
-                </a>
               </div>
             </SheetContent>
           </Sheet>

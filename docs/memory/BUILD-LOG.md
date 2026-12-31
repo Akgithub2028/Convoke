@@ -3588,3 +3588,8 @@ to the year rollover across browser/server timezones in the marketing footer
 and ICU-specific whitespace in the CFP date range. Fixed both, added a focused
 regression test, corrected obsolete seeded CFP deadline copy without reseeding
 live data, and deployed the updated seed function to Convex production.
+
+Removed repository links and open-source promotion from marketing, shared SEO,
+the product documentation shell and public API reference contact. `/get` now
+leads to the product. Simplified the pricing section to the planned $29/month
+hosted workspace and kept the free live demo accessible from the hero and footer.

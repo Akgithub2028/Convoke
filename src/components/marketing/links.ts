@@ -15,11 +15,6 @@ export const PRODUCT_NAME = "Convoke"
 export const PRODUCT_APP_HOST = new URL(import.meta.env.VITE_SITE_URL || "https://convoke-gray.vercel.app").host
 export const PRODUCT_SITE_HOST = PRODUCT_APP_HOST
 
-/** Repository and its public resources. */
-export const GITHUB_URL = "https://github.com/Akgithub2028/Convoke"
-export const GITHUB_LICENSE_URL = `${GITHUB_URL}/blob/main/LICENSE`
-export const GITHUB_README_URL = `${GITHUB_URL}#readme`
-export const GITHUB_ISSUES_URL = `${GITHUB_URL}/issues`
 export const SESSIONBOARD_URL = "https://www.sessionboard.com"
 
 /**
@@ -69,7 +64,6 @@ export const SECTION_IDS = {
   product: "product",
   demos: "demos",
   platform: "platform",
-  openSource: "open-source",
   pricing: "pricing",
 } as const
 

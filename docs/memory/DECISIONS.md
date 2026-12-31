@@ -859,3 +859,12 @@ illustrative URL belongs to another project. Use a new dedicated Convex cloud
 project `convoke-demo` (production `uncommon-quail-792`, US East) for public
 sample data and enable `VITE_DEMO_MODE=1` on Vercel production. Stay on free
 plans; optional AI and email providers require their own credentials.
+
+## 2027-01-01 — Hosted product positioning
+
+Aayaann asked to remove source repository links and open-source messaging from
+the landing page and demo. Replace the repository CTA with the live demo,
+remove the self-host pricing card and source promotion, keep the product guides,
+and show the planned hosted price at $29/month per workspace. The demo remains
+free and checkout is not yet implemented. The repository's existing license
+terms are unaffected by the public positioning update.

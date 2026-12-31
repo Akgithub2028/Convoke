@@ -12,14 +12,13 @@ export const Route = createFileRoute("/docs/self-host")({
       {
         name: "description",
         content:
-          "Run your own Convoke: clone, install, provision a free Convex backend, and deploy.",
+          "Run your own Convoke: install, provision a free Convex backend, and deploy.",
       },
     ],
   }),
 })
 
-const RUN_LOCALLY = `git clone https://github.com/Akgithub2028/Convoke convoke
-cd convoke
+const RUN_LOCALLY = `cd convoke
 pnpm install`
 
 const PROVISION = `pnpm dev:setup   # signs you in to Convex and provisions a free backend`
@@ -59,10 +58,10 @@ function Page() {
   return (
     <DocArticle
       title="Self-host"
-      lead="Convoke is MIT-licensed and runs on a free Convex backend — about five minutes from clone to a working app."
+      lead="Convoke runs on a Convex backend. Follow these steps from your local project checkout."
     >
       <Steps>
-        <Step title="Clone it and install.">
+        <Step title="Open your local checkout and install dependencies.">
           <CodeSnippet value={RUN_LOCALLY} title="Terminal" successMessage="Copied" />
         </Step>
 
