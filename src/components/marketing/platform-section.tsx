@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router"
 import {
   RiCalendarCheckLine,
+  RiArrowRightLine,
   RiCodeSSlashLine,
   RiPlugLine,
   RiRobot2Line,
@@ -9,7 +10,7 @@ import {
 import type { RemixiconComponentType } from "@remixicon/react"
 
 import { buttonVariants } from "@/components/ui/button"
-import { MarketingSection, SectionIntro } from "@/components/marketing/section"
+import { MarketingSection, MarketingText, SectionIntro } from "@/components/marketing/section"
 import {
   MCP_ENDPOINT_PATH,
   MCP_TOOL_COUNT,
@@ -24,6 +25,7 @@ interface Surface {
   title: string
   description: string
   meta: string
+  to: "/docs/mcp" | "/docs/guide/publish-your-program" | "/docs/api"
 }
 
 /**
@@ -37,6 +39,7 @@ const SURFACES: Array<Surface> = [
     title: "AI assistant",
     description: `Connect Claude, ChatGPT or Codex and ask in plain English. ${MCP_TOOL_COUNT} things it can do — and it asks you before it changes anything.`,
     meta: `POST ${MCP_ENDPOINT_PATH}`,
+    to: "/docs/mcp",
   },
   {
     icon: RiCalendarCheckLine,
@@ -44,6 +47,7 @@ const SURFACES: Array<Surface> = [
     description:
       "Subscribe to the whole program in Google or Apple Calendar. No key needed.",
     meta: `GET ${PUBLIC_ICS_PATH}`,
+    to: "/docs/guide/publish-your-program",
   },
   {
     icon: RiCodeSSlashLine,
@@ -51,6 +55,7 @@ const SURFACES: Array<Surface> = [
     description:
       "Put the schedule on your own website. Talks, speakers and proposals as JSON.",
     meta: `GET ${PUBLIC_API_PREFIX}/sessions`,
+    to: "/docs/api",
   },
 ]
 
@@ -60,45 +65,39 @@ export function PlatformSection() {
       <SectionIntro
         icon={RiPlugLine}
         eyebrow="AI & developers"
-        title={
-          <>
-            Ask an AI to run your event.{" "}
-            <span className="text-muted-foreground">
-              Or plug it into your own website.
-            </span>
-          </>
-        }
+        title="Ask an AI to run your event."
+        accent="Or plug it into your own website."
         description={`Connect Claude, ChatGPT or Codex to ${PRODUCT_NAME} and ask it to chase late speakers, schedule a talk or email everyone. Your website and your calendar can read the program too.`}
       />
 
-      <div className="mt-12 grid overflow-hidden rounded-2xl border border-border bg-card lg:grid-cols-3">
-        {SURFACES.map((surface) => (
-          <div
+      <div className="mt-10 grid gap-4 lg:grid-cols-3">
+        {SURFACES.map((surface, index) => (
+          <Link
             key={surface.title}
-            className="flex flex-col gap-2 border-t border-border p-6 first:border-t-0 lg:border-t-0 lg:border-l lg:first:border-l-0"
+            to={surface.to}
+            className="group/surface flex min-w-0 flex-col gap-3 rounded-2xl border border-border/90 bg-card p-6 outline-none shadow-[0_8px_24px_-20px_rgb(34_31_62/0.22)] motion-safe:transition-[transform,box-shadow,border-color] motion-safe:duration-300 motion-safe:hover:-translate-y-1 hover:border-primary-border hover:shadow-[0_22px_48px_-24px_rgb(34_31_62/0.26)] focus-visible:ring-3 focus-visible:ring-ring/50"
           >
-            <span className="flex items-center gap-2 font-heading text-[15px] font-medium text-foreground">
-              <surface.icon
-                size={16}
-                aria-hidden
-                className="text-muted-foreground"
-              />
+            <span className="flex items-center justify-between">
+              <span className="flex size-11 items-center justify-center rounded-xl border border-primary-border bg-primary-surface text-primary shadow-xs"><surface.icon size={21} aria-hidden /></span>
+              <RiArrowRightLine size={18} aria-hidden className="text-muted-foreground motion-safe:transition-transform motion-safe:group-hover/surface:translate-x-1 group-hover/surface:text-primary" />
+            </span>
+            <span className="font-heading text-lg font-medium text-foreground">
               {surface.title}
             </span>
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <MarketingText className="text-base leading-relaxed text-muted-foreground sm:text-[17px]" delay={index * 0.1}>
               {surface.description}
-            </p>
+            </MarketingText>
             {/* `mt-auto`: the endpoints line up across the row even when one
                 description wraps to two lines. */}
-            <code className="mt-auto block overflow-x-auto rounded-md bg-muted px-2.5 py-1.5 pt-1.5 font-mono text-xs whitespace-nowrap text-muted-foreground">
+            <code className="mt-auto block overflow-x-auto rounded-lg border border-border/70 bg-muted/60 px-3 py-2 font-mono text-sm whitespace-nowrap text-muted-foreground">
               {surface.meta}
             </code>
-          </div>
+          </Link>
         ))}
       </div>
 
       <div className="mt-7">
-        <Link to="/docs" className={buttonVariants({ variant: "outline" })}>
+        <Link to="/docs" className={buttonVariants({ variant: "outline", className: "text-base" })}>
           <RiTerminalBoxLine aria-hidden />
           Read the docs
         </Link>

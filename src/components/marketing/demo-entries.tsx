@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router"
 import { toast } from "sonner"
 import {
   RiArrowRightLine,
+  RiBuilding2Line,
   RiExternalLinkLine,
   RiFileCopyLine,
   RiMicLine,
@@ -14,7 +15,9 @@ import { DEMO_MODE } from "@/lib/demo-mode"
 import { cn } from "@/lib/utils"
 import {
   DISPLAY_HEADING,
+  MarketingHeading,
   MarketingSection,
+  MarketingText,
 } from "@/components/marketing/section"
 import {
   DEMO_CFP_URL,
@@ -22,6 +25,7 @@ import {
   DEMO_ORGANIZER_PASSWORD,
   DEMO_PORTAL_URL,
   DEMO_PROGRAM_URL,
+  DEMO_SPONSOR_URL,
   SECTION_IDS,
 } from "@/components/marketing/links"
 
@@ -54,18 +58,18 @@ function CredRow({ label, value }: { label: string; value: string }) {
           .catch(() => toast(value))
       }}
       title={`Copy ${label.toLowerCase()}`}
-      className="group/cred flex w-full items-center gap-2 rounded-md border border-border bg-muted/50 px-2.5 py-1.5 text-left outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+      className="group/cred grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 rounded-md border border-border bg-muted/50 px-2.5 py-2 text-left outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
     >
-      <span className="w-16 shrink-0 text-xs text-muted-foreground">
+      <span className="col-start-1 row-start-1 text-sm text-muted-foreground">
         {label}
       </span>
-      <span className="min-w-0 flex-1 truncate font-mono text-xs text-foreground">
+      <span className="col-start-1 row-start-2 min-w-0 font-mono text-sm leading-snug text-foreground [overflow-wrap:anywhere]">
         {value}
       </span>
       <RiFileCopyLine
         size={14}
         aria-hidden
-        className="shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover/cred:opacity-100 group-focus-visible/cred:opacity-100"
+        className="col-start-2 row-span-2 row-start-1 text-muted-foreground opacity-65 transition-opacity group-hover/cred:opacity-100 group-focus-visible/cred:opacity-100"
       />
       <span className="sr-only">Copy {label.toLowerCase()}</span>
     </button>
@@ -103,19 +107,24 @@ const DEMO_ENTRIES: Array<DemoEntry> = [
     icon: RiSendPlaneLine,
     href: DEMO_CFP_URL,
   },
+  {
+    title: "The sponsor portal",
+    description: "Explore how partners manage their own company profile, team and sponsored sessions.",
+    cta: "Open the sponsor portal",
+    icon: RiBuilding2Line,
+    href: DEMO_SPONSOR_URL,
+  },
 ]
 
 /**
- * Three flat panes sharing one bordered container — the grouped-card pattern:
- * hairlines between the cells, no shadows, no rounded islands. Cells are plain
- * containers (not links) so the creds block stays clickable; the CTA at the
- * bottom of each cell is the way in.
+ * Credentials remain independently copyable, with a separate link to each
+ * product surface.
  */
 const CELL_CLASS =
-  "flex h-full flex-col gap-2.5 p-6 border-t border-border first:border-t-0 sm:border-t-0 sm:border-l sm:first:border-l-0"
+  "group/card flex h-full flex-col gap-2.5 rounded-2xl border border-border/90 bg-card p-5 shadow-[0_8px_24px_-20px_rgb(34_31_62/0.2)] motion-safe:transition-[transform,border-color,box-shadow] motion-safe:duration-300 motion-safe:hover:-translate-y-1 hover:border-primary-border hover:shadow-[0_20px_44px_-24px_rgb(34_31_62/0.3)] sm:p-6"
 
 const CTA_CLASS =
-  "group mt-auto flex w-fit items-center gap-1.5 pt-4 text-sm font-medium text-primary rounded-sm outline-none hover:underline hover:underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+  "group mt-auto flex items-center justify-between gap-2 rounded-lg border border-border bg-background min-h-12 px-3 py-2.5 text-base leading-snug font-medium text-primary outline-none transition-colors hover:border-primary-border hover:bg-primary-surface focus-visible:ring-3 focus-visible:ring-ring/50"
 
 /**
  * The live-demo entry points, directly under the hero: anyone landing here is
@@ -134,16 +143,16 @@ export function DemoEntries() {
             "max-w-md text-3xl leading-[1.05] text-balance sm:text-4xl"
           )}
         >
-          See it working, right now.
+          <MarketingHeading title="See it working," accent="right now." />
         </h2>
-        <p className="max-w-sm text-sm leading-relaxed text-pretty text-muted-foreground sm:text-right">
+        <MarketingText className="max-w-md text-base leading-relaxed sm:text-[17px] text-pretty text-muted-foreground sm:text-right" delay={0.25}>
           A real demo conference with real data in it. Open to anyone, nothing
           to install.
-        </p>
+        </MarketingText>
       </div>
 
-      <div className="mt-9 grid overflow-hidden rounded-xl border border-border bg-card sm:grid-cols-3">
-        {DEMO_ENTRIES.map((entry) => {
+      <div className="mt-9 grid gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+        {DEMO_ENTRIES.map((entry, index) => {
           const cta = (
             <>
               {entry.cta}
@@ -157,18 +166,17 @@ export function DemoEntries() {
 
           return (
             <div key={entry.title} className={CELL_CLASS}>
-              <entry.icon
-                size={20}
-                aria-hidden
-                className="text-muted-foreground"
-              />
-              <span className="mt-1 block font-heading text-base font-medium text-foreground">
+              <span className="flex size-11 items-center justify-center rounded-xl border border-primary-border bg-primary-surface text-primary shadow-xs motion-safe:transition-transform motion-safe:group-hover/card:-translate-y-0.5">
+                <entry.icon size={21} aria-hidden />
+              </span>
+              <span className="mt-2 block font-heading text-lg font-medium tracking-tight text-foreground">
                 {entry.title}
               </span>
-              <span className="block text-sm leading-relaxed text-muted-foreground">
+              <MarketingText className="text-base leading-relaxed text-muted-foreground sm:text-[17px]" delay={index * 0.08}>
                 {entry.description}
-              </span>
+              </MarketingText>
               {entry.extra}
+              <div className="mt-auto pt-3">
               {entry.to ? (
                 <Link to={entry.to} className={CTA_CLASS}>
                   {cta}
@@ -178,12 +186,13 @@ export function DemoEntries() {
                   {cta}
                 </a>
               )}
+              </div>
             </div>
           )
         })}
       </div>
 
-      <p className="mt-6 text-sm text-muted-foreground">
+      <p className="mt-6 text-base leading-relaxed text-muted-foreground">
         Attendee view:{" "}
         <a
           href={DEMO_PROGRAM_URL}

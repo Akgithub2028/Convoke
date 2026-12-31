@@ -3599,3 +3599,27 @@ smoke checks passed. On Aayaann's follow-up, restored a single footer GitHub ico
 a $0 software-cost self-host plan with setup instructions, and a $29/month cloud
 plan explicitly marked Coming soon. The free live demo remains the cloud card's
 available action.
+
+## 2027-01-01 — Premium landing review (local only)
+
+Slowed and sequenced the hero word reveals; replaced the modal tour with a muted
+loop of real product footage (`public/hero-demo.mp4`, trimmed and slowed from
+`launch.mp4`); added pause/play and reduced-motion behavior. Reused colored window
+chrome across product images, added clickable event-type use cases and four
+accessible product showcase tabs, direct feature previews, sponsor demo access,
+hover-responsive demo/pricing/developer cards, and softer textured charcoal CTA
+and footer. Checked desktop 1440px and mobile 390px with Chromium, validated video
+autoplay/pause/resume, reduced motion, audience and feature interactions, and
+confirmed no horizontal overflow or page errors. Typecheck, lint, production build
+and 445 unit tests passed. No commit, GitHub push or cloud deployment performed.
+
+Follow-up landing review: added marketing-only Newsreader italic accents, word
+reveals to section and feature headings, gentle prose reveals across sections and
+cards, and replaced the charcoal grid with a near-black CTA/footer and denser
+asymmetric twinkling points. No GitHub push or cloud deployment.
+
+Readability follow-up: increased supporting text sizes, link and footer labels,
+credential values and technical captions, strengthened marketing text contrast,
+kept heading sizes, exposed the selected product tab's description on mobile,
+and checked 1440/768/390/320px layouts with no overflow. Fixed reduced-motion
+text visibility and narrow-phone navigation. Local-only; no push or deployment.

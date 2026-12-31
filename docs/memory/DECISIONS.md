@@ -874,3 +874,33 @@ landing footer and offer self-hosting alongside the planned paid cloud plan.
 The source icon links to the public repository. The self-host card links to
 its setup guide, while the cloud card is marked Coming soon and offers the free
 demo as its available action.
+
+## 2027-01-01 — Local premium landing redesign
+
+Aayaann asked for a more premium, interactive light-mode landing page. Keep the
+existing product captures, brand typography, navigation and both pricing options.
+Use the actual product tour as an inline muted loop with play/pause and reduced
+motion support. Trim the old landing screens from the loop while preserving the
+original launch film. Make audience types interactive with use-case details and
+turn the product overview into accessible tabs with real screenshots. Use colored
+window dots, restrained card lift, and a softer charcoal grid/point footer.
+The redesign is local-only until Aayaann explicitly authorizes a push.
+
+### Local editorial refinement
+
+Aayaann asked for more expressive text motion across the landing, selective
+italic type, and a black footer without the grid. Use Newsreader Variable italic
+for contrasting phrases alongside Instrument Sans, with sequenced word reveals
+for headings and readable block fades for longer body copy. The CTA and footer
+share a near-black surface with a deterministic, asymmetrical field of softly
+shining particles in the CTA; no grid lines. Reduced-motion visitors see still
+particles and can opt into video playback. Continue to keep the redesign local.
+
+### Local landing readability
+
+Aayaann approved the heading sizes and asked for more readable supporting text.
+Keep those headings and editorial accents. Target 16–17px for detailed card
+copy/links, 18–20px for primary descriptions, more legible 14px credential/code
+labels, and stronger marketing-only muted text contrast. Keep the smallest phone
+navigation usable via the menu, with no horizontal overflow. Reduced-motion
+visitors should see text immediately.

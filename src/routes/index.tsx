@@ -11,6 +11,7 @@ import { Pricing } from "@/components/marketing/pricing"
 import { ClosingCta } from "@/components/marketing/closing-cta"
 import { MarketingFooter } from "@/components/marketing/marketing-footer"
 import { PRODUCT_NAME } from "@/components/marketing/links"
+import "@/components/marketing/marketing.css"
 
 /** The one-line pitch used by every social/preview card for this page. */
 const SHARE_DESCRIPTION =
@@ -69,7 +70,7 @@ function LandingPage() {
   return (
     // `bg-card`: the only place the wrapper shows is behind the transparent
     // nav, which sits over the white hero — it must not read as a grey band.
-    <div className="flex min-h-svh flex-col bg-card">
+    <div className="marketing-page flex min-h-svh flex-col bg-card">
       <MarketingNav />
       <main className="flex-1">
         <Hero />

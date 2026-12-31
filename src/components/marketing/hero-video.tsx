@@ -1,92 +1,71 @@
-import * as React from "react"
-import { RiCloseLine, RiPlayFill } from "@remixicon/react"
+import { useEffect, useRef, useState } from "react"
+import { RiPauseLine, RiPlayFill } from "@remixicon/react"
 
-import { cn } from "@/lib/utils"
-import { ProductShot } from "@/components/marketing/product-shot"
+import { BrowserChrome } from "@/components/marketing/product-shot"
+import { PRODUCT_APP_HOST } from "@/components/marketing/links"
+import { Button } from "@/components/ui/button"
 
-/** The hero screenshot opens a captioned product tour captured from the
- * running Convoke application. The MP4 is exported by capture-tour-gif.mjs.
- */
+/** The real, captioned product tour plays inline in the same window frame as
+ * the product screenshots. The viewer can pause it at any time. */
 export function HeroVideoShot() {
-  const [open, setOpen] = React.useState(false)
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [playing, setPlaying] = useState(false)
 
-  React.useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false)
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)")
+    if (!preference.matches) void video.play().catch(() => undefined)
+
+    const pauseForReducedMotion = (event: MediaQueryListEvent) => {
+      if (event.matches) video.pause()
     }
-    document.addEventListener("keydown", onKey)
-    document.body.style.overflow = "hidden"
-    return () => {
-      document.removeEventListener("keydown", onKey)
-      document.body.style.overflow = ""
-    }
-  }, [open])
+    preference.addEventListener("change", pauseForReducedMotion)
+    return () => preference.removeEventListener("change", pauseForReducedMotion)
+  }, [])
+
+  function togglePlayback() {
+    const video = videoRef.current
+    if (!video) return
+    if (video.paused) void video.play().catch(() => undefined)
+    else video.pause()
+  }
 
   return (
-    <>
-      <div className="group relative">
-        <ProductShot
-          variant="dashboard"
-          crop="top"
-          elevation="lg"
-          priority
-          className="rounded-b-none"
-        />
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-label="Play the product tour"
-          className="absolute inset-0 flex items-start justify-center rounded-t-xl pt-[18%] focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-        >
-          <span
-            className={cn(
-              "flex items-center gap-2.5 rounded-full border border-border/60 bg-card/95 py-2.5 pr-5 pl-3.5 shadow-lg backdrop-blur transition-transform duration-150",
-              "group-hover:scale-[1.04]",
-            )}
-          >
-            <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
-              <RiPlayFill size={18} aria-hidden />
+    <figure className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-[0_28px_72px_-24px_rgb(34_31_62/0.27)] sm:rounded-[1.25rem]">
+      <BrowserChrome
+        url={`${PRODUCT_APP_HOST}/app`}
+        actions={
+          <div className="flex items-center gap-2">
+            <span className="hidden text-xs font-medium text-muted-foreground sm:inline">
+              Product tour
             </span>
-            <span className="text-sm font-medium text-foreground">
-              Watch the tour
-              <span className="ml-1.5 text-muted-foreground">15 sec</span>
-            </span>
-          </span>
-        </button>
-      </div>
-
-      {open ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Convoke product tour"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/80 p-4 backdrop-blur-sm sm:p-10"
-          onClick={() => setOpen(false)}
-        >
-          <div
-            className="relative w-full max-w-5xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <video
-              src="/launch.mp4"
-              controls
-              autoPlay
-              playsInline
-              preload="metadata"
-              className="aspect-[8/5] w-full rounded-xl bg-black shadow-2xl"
-            />
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close the video"
-              className="absolute -top-3 -right-3 flex size-9 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-md transition-colors hover:bg-muted"
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              onClick={togglePlayback}
+              aria-label={playing ? "Pause product video" : "Play product video"}
+              title={playing ? "Pause product video" : "Play product video"}
             >
-              <RiCloseLine size={18} aria-hidden />
-            </button>
+              {playing ? <RiPauseLine aria-hidden /> : <RiPlayFill aria-hidden />}
+            </Button>
           </div>
-        </div>
-      ) : null}
-    </>
+        }
+      />
+      <video
+        ref={videoRef}
+        src="/hero-demo.mp4"
+        poster="/screenshots/dashboard.png"
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-label="Convoke product demo showing the organizer and speaker workflows"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        className="block aspect-[8/5] w-full bg-muted object-contain"
+      />
+    </figure>
   )
 }

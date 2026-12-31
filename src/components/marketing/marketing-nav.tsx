@@ -18,7 +18,7 @@ import { Separator } from "@/components/ui/separator"
 import { PRODUCT_NAME } from "@/components/marketing/links"
 
 const NAV_LINK_CLASS =
-  "rounded-md px-2.5 py-1.5 text-sm font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+  "rounded-md px-2.5 py-1.5 text-base font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
 
 /**
  * True once the window has scrolled past `offset`.
@@ -83,12 +83,12 @@ export function MarketingNav() {
             className={buttonVariants({
               variant: "ghost",
               size: "sm",
-              className: "hidden text-muted-foreground hover:text-foreground sm:inline-flex",
+              className: "text-base text-muted-foreground hover:text-foreground max-[360px]:hidden!",
             })}
           >
             Log in
           </Link>
-          <Link to="/login" className={buttonVariants({ size: "sm" })}>
+          <Link to="/login" className={buttonVariants({ size: "sm", className: "text-base" })}>
             Get started
           </Link>
 
@@ -118,7 +118,7 @@ export function MarketingNav() {
                   render={
                     <Link
                       to="/docs"
-                      className="rounded-md px-2 py-2 text-sm font-medium text-foreground outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+                      className="rounded-md px-2 py-2 text-base font-medium text-foreground outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
                     />
                   }
                 >
@@ -129,13 +129,13 @@ export function MarketingNav() {
 
                 <Link
                   to="/login"
-                  className={buttonVariants({ variant: "outline", className: "w-full" })}
+                  className={buttonVariants({ variant: "outline", className: "w-full text-base" })}
                 >
                   Log in
                 </Link>
                 <Link
                   to="/login"
-                  className={buttonVariants({ className: "mt-2 w-full" })}
+                  className={buttonVariants({ className: "mt-2 w-full text-base" })}
                 >
                   Get started
                 </Link>

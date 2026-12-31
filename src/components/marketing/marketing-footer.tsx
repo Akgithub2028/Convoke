@@ -12,9 +12,9 @@ import {
 } from "@/components/marketing/links"
 
 const LINK_CLASS =
-  "rounded-sm text-sm text-background/60 underline-offset-4 outline-none transition-colors hover:text-background hover:underline focus-visible:ring-3 focus-visible:ring-background/40"
+  "rounded-sm text-base leading-relaxed text-white/75 underline-offset-4 outline-none transition-colors hover:text-white hover:underline focus-visible:ring-3 focus-visible:ring-white/40"
 
-const COLUMN_TITLE_CLASS = "text-sm font-medium text-background"
+const COLUMN_TITLE_CLASS = "text-base font-medium text-white"
 
 interface FooterLink {
   label: string
@@ -66,17 +66,17 @@ const COLUMNS: Array<FooterColumn> = [
  */
 export function MarketingFooter() {
   return (
-    <footer className="w-full bg-foreground pt-4 pb-12">
+    <footer className="marketing-dark-surface w-full pt-4 pb-10">
       <div className="container-page">
-        <div className="grid gap-10 border-t border-background/10 pt-12 lg:grid-cols-[1.1fr_2.4fr]">
+        <div className="grid gap-10 border-t border-white/15 pt-12 lg:grid-cols-[1.1fr_2.4fr]">
           <div className="max-w-xs">
             {/* Wordmark hardcodes `text-foreground`; on the dark ground it has
                 to invert, and the blue mark tile carries the brand. */}
             <Logo
               size="md"
-              className="[&_[data-slot=wordmark]]:text-background"
+              className="[&_[data-slot=wordmark]]:text-white"
             />
-            <p className="mt-4 text-sm leading-relaxed text-background/60">
+            <p className="mt-4 text-base leading-relaxed text-white/75">
               Event management software for your call for papers, your agenda and
               your speakers.
             </p>
@@ -109,7 +109,7 @@ export function MarketingFooter() {
           </nav>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-background/10 pt-7 text-sm text-background/55 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-white/15 pt-7 text-base text-white/65 lg:flex-row lg:items-center lg:justify-between">
           <p>&copy; {new Date().getUTCFullYear()} Convoke.</p>
           <a
             href={GITHUB_URL}

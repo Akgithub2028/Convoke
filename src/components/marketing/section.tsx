@@ -1,6 +1,8 @@
 import type { RemixiconComponentType } from "@remixicon/react"
+import { motion, useReducedMotion } from "motion/react"
 
 import { cn } from "@/lib/utils"
+import { TextReveal } from "@/components/interior/text-reveal"
 
 /**
  * Layout primitives for the marketing homepage.
@@ -21,7 +23,49 @@ import { cn } from "@/lib/utils"
  * the marketing pass never reaches into `src/styles.css`.
  */
 export const DISPLAY_HEADING =
-  "font-heading font-semibold tracking-[-0.032em] text-foreground"
+  "font-heading font-semibold tracking-[-0.04em] text-foreground"
+
+/** A single contrasting editorial phrase, with each clause revealed in turn. */
+export function MarketingHeading({ title, accent, accentClassName }: {
+  title: string
+  accent?: string
+  accentClassName?: string
+}) {
+  return (
+    <>
+      <TextReveal text={title} stagger={0.10} maxDuration={1.7} />
+      {accent ? (
+        <>
+          {" "}<em className={cn("marketing-editorial text-muted-foreground", accentClassName)}>
+            <TextReveal text={accent} stagger={0.12} maxDuration={1.8} delay={0.28} />
+          </em>
+        </>
+      ) : null}
+    </>
+  )
+}
+
+/** Supporting prose rises as a single readable block rather than animating
+ * every word of longer descriptions. */
+export function MarketingText({ children, className, delay = 0.12 }: {
+  children: React.ReactNode
+  className?: string
+  delay?: number
+}) {
+  const reduced = useReducedMotion()
+  return (
+    <motion.p
+      className={cn("marketing-copy-reveal", className)}
+      initial={reduced ? false : { opacity: 0.6, y: 6 }}
+      animate={reduced ? { opacity: 1, y: 0 } : undefined}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={reduced ? { duration: 0 } : { duration: 0.75, delay, ease: [0.23, 1, 0.32, 1] }}
+    >
+      {children}
+    </motion.p>
+  )
+}
 
 export interface MarketingSectionProps extends React.ComponentProps<"section"> {
   /** `muted` paints the band on the page background instead of white. */
@@ -34,7 +78,7 @@ export interface MarketingSectionProps extends React.ComponentProps<"section"> {
 }
 
 const SPACING = {
-  default: "py-20 sm:py-28",
+  default: "py-16 sm:py-24",
   tight: "py-10 sm:py-14",
 } as const
 
@@ -71,7 +115,8 @@ export interface SectionIntroProps {
    */
   icon?: RemixiconComponentType
   eyebrow?: string
-  title: React.ReactNode
+  title: string
+  accent?: string
   description?: React.ReactNode
   align?: "start" | "center"
   className?: string
@@ -81,6 +126,7 @@ export function SectionIntro({
   icon: Icon,
   eyebrow,
   title,
+  accent,
   description,
   align = "start",
   className,
@@ -101,12 +147,12 @@ export function SectionIntro({
           )}
         >
           {Icon ? (
-            <span className="flex size-8 items-center justify-center rounded-lg border border-border text-muted-foreground">
-              <Icon size={16} aria-hidden />
+            <span className="flex size-10 items-center justify-center rounded-xl border border-primary-border bg-primary-surface text-primary shadow-xs">
+              <Icon size={19} aria-hidden />
             </span>
           ) : null}
           {eyebrow ? (
-            <p className="text-sm font-medium text-muted-foreground">
+            <p className="text-base font-medium tracking-tight text-muted-foreground">
               {eyebrow}
             </p>
           ) : null}
@@ -116,16 +162,16 @@ export function SectionIntro({
       <h2
         className={cn(
           DISPLAY_HEADING,
-          "text-3xl leading-[1.05] text-balance sm:text-4xl lg:text-[2.75rem]"
+          "text-3xl leading-[1.08] text-balance sm:text-4xl lg:text-[2.9rem]"
         )}
       >
-        {title}
+        <MarketingHeading title={title} accent={accent} />
       </h2>
 
       {description ? (
-        <p className="mt-4 text-base leading-relaxed text-pretty text-muted-foreground sm:text-lg">
+        <MarketingText className="mt-4 text-lg leading-relaxed text-pretty text-muted-foreground sm:text-xl" delay={0.32}>
           {description}
-        </p>
+        </MarketingText>
       ) : null}
     </div>
   )

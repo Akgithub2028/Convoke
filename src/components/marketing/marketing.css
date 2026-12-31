@@ -1,0 +1,57 @@
+@import "@fontsource-variable/newsreader/standard-italic.css";
+
+/* Editorial type is confined to the marketing page. The application retains
+   its functional Instrument Sans / Inter type system. */
+.marketing-editorial {
+  font-family: "Newsreader Variable", Georgia, serif;
+  font-style: italic;
+  font-weight: 450;
+  font-optical-sizing: auto;
+  letter-spacing: -0.035em;
+  font-size: 1.06em;
+  line-height: 1.08;
+}
+
+.marketing-dark-surface {
+  background-color: #0b0b0e;
+}
+
+.marketing-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at 50% 28%, #0007 2%, #000 48%, transparent 92%);
+}
+
+.marketing-particle {
+  position: absolute;
+  border-radius: 999px;
+  opacity: var(--particle-opacity);
+  background: #f7f5ff;
+  box-shadow: 0 0 5px rgba(205, 194, 255, 0.38);
+}
+
+.marketing-particle[data-bright] {
+  background: #e8e0ff;
+  box-shadow: 0 0 7px 1px rgba(215, 201, 255, 0.4);
+}
+
+.marketing-particle[data-twinkle] {
+  animation: marketing-twinkle var(--particle-duration) ease-in-out var(--particle-delay) infinite;
+}
+
+@keyframes marketing-twinkle {
+  0%, 100% { opacity: var(--particle-opacity); }
+  50% { opacity: calc(var(--particle-opacity) * 0.3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marketing-particle[data-twinkle] { animation: none; }
+  .marketing-copy-reveal { opacity: 1 !important; transform: none !important; }
+}
+
+/* Marketing prose sits on a light surface: strengthen its contrast without
+   changing the application-wide design tokens. */
+.marketing-page {
+  --muted-foreground: #5a5a66;
+}

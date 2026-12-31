@@ -23,6 +23,7 @@ export const SESSIONBOARD_URL = "https://www.sessionboard.com"
  * seeded routes (`convex/seed.ts`) — the landing page never links to a stub.
  */
 export const DEMO_PORTAL_URL = "/portal"
+export const DEMO_SPONSOR_URL = "/sponsor/t/demo-sponsor-northwind"
 /**
  * The seeded demo organizer account (`convex/seed.ts`), shown with a one-click
  * copy on the landing page's demo block and on the sign-in card. ONE source —

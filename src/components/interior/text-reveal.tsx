@@ -93,6 +93,7 @@ export function useTextReveal<T extends HTMLElement = HTMLSpanElement>({
 
 export type TextRevealProps = UseTextRevealOptions & {
   className?: string
+  delay?: number
 }
 
 export function TextReveal({
@@ -105,6 +106,7 @@ export function TextReveal({
   once = true,
   amount = 0.35,
   className = "",
+  delay = 0,
 }: TextRevealProps) {
   const { ref, groups, step, started, reduced } =
     useTextReveal<HTMLSpanElement>({
@@ -153,14 +155,14 @@ export function TextReveal({
                   key={unit.key}
                   className="inline-block align-baseline"
                   initial={reduced ? false : HIDDEN}
-                  animate={started ? SHOWN : HIDDEN}
+                  animate={started || reduced ? SHOWN : HIDDEN}
                   transition={
                     reduced
                       ? { duration: 0 }
                       : {
                           duration: DURATION,
                           ease: EASE,
-                          delay: started ? unit.index * step : 0,
+                          delay: started ? delay + unit.index * step : 0,
                         }
                   }
                 >

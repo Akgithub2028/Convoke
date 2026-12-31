@@ -252,3 +252,5 @@ trail visible).
 31. **Convoke release setup:** Use the new repository and Vercel configuration. Rewrites of existing commit history must preserve author and committer timestamps and avoid additional commits.
 
 32. **Hosted positioning (2027-01-01, amended):** Keep source promotion out of the main landing content and demo. A small GitHub source icon in the landing footer links to the repository. Pricing offers self-hosting at $0 software cost (infrastructure at the user’s expense) and the $29/month per workspace cloud plan prominently marked Coming soon. Keep the free live demo prominent. Payment implementation requires its own scope.
+
+33. **Landing redesign (2027-01-01):** Aayaann wants a premium light SaaS page with a slower hero word reveal, a looping inline product tour, macOS-style colored window dots, interactive event-type selections and product previews, responsive hover motion on pricing and demo cards, and a softer charcoal closing section with a visible grid texture. Show changes locally for review. Do not push without fresh explicit authorization.

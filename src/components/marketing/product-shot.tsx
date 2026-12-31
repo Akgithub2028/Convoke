@@ -34,6 +34,7 @@ export type ProductShotVariant =
   | "form"
   | "portal"
   | "program"
+  | "communications"
 
 interface ShotMeta {
   src: string
@@ -81,6 +82,11 @@ const SHOTS: Record<ProductShotVariant, ShotMeta> = {
     src: "/screenshots/public-schedule.png",
     url: `${SITE}/e/${DEMO_EVENT_SLUG}`,
     alt: "The published public schedule: day tabs, sessions with track and format tags, times, rooms and speakers, and an add-to-calendar action.",
+  },
+  communications: {
+    src: "/docs/communications.png",
+    url: `${APP}/app/communications`,
+    alt: "The communications workspace with speaker email templates and delivery history.",
   },
 }
 
@@ -229,21 +235,21 @@ function BlurUpShot({
   )
 }
 
-/** Neutral browser chrome — three dots and the address, nothing else. */
-function BrowserChrome({ url }: { url: string }) {
+/** Window chrome shared by the product video, screenshots and captured flows. */
+export function BrowserChrome({ url, actions }: { url: string; actions?: React.ReactNode }) {
   return (
     <div
-      aria-hidden
-      className="flex h-9 items-center gap-2 border-b border-border/70 bg-muted/60 px-3 select-none"
+      className="relative flex h-11 items-center justify-between gap-3 border-b border-border/80 bg-[#f7f7f9] px-3.5 select-none sm:px-4"
     >
-      <div className="flex gap-1.5">
-        <span className="size-2 rounded-full bg-foreground/15" />
-        <span className="size-2 rounded-full bg-foreground/15" />
-        <span className="size-2 rounded-full bg-foreground/15" />
+      <div aria-hidden className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <span className="size-2.5 rounded-full bg-[#ff5f57] ring-1 ring-black/5" />
+        <span className="size-2.5 rounded-full bg-[#febc2e] ring-1 ring-black/5" />
+        <span className="size-2.5 rounded-full bg-[#28c840] ring-1 ring-black/5" />
       </div>
-      <div className="mx-auto hidden max-w-[60%] min-w-0 truncate rounded-full bg-card px-3 py-0.5 text-[11px] text-muted-foreground ring-1 ring-foreground/10 sm:block">
+      <div aria-hidden className="absolute left-1/2 hidden max-w-[57%] -translate-x-1/2 truncate rounded-md border border-border/70 bg-card px-4 py-1 text-xs font-medium text-muted-foreground sm:block">
         {url}
       </div>
+      {actions ? <div className="relative ml-auto flex shrink-0 items-center">{actions}</div> : null}
     </div>
   )
 }
