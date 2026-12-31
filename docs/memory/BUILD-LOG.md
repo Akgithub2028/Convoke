@@ -3570,3 +3570,12 @@ homepage and login, and 206 for a 100-byte launch video range. GitHub main at
 556e8b1 has identical application source and dependency files to the local base.
 Vercel CLI is signed out. Deployment needs the patched GitHub revision and
 public Convex endpoint settings on Vercel.
+
+The security patch was pushed to GitHub main as d58f907 and Vercel reported
+Ready. Confirmed production alias `convoke-gray.vercel.app` initially returned
+500 because all required environment variables were absent. With authorization,
+authenticated Vercel Hobby and Convex, created `convoke-demo` separately from
+local data, deployed Convex production (`uncommon-quail-792`), configured
+SITE_URL and a generated Better Auth secret, and seeded the demo successfully.
+Set Vercel production's two public Convex URLs, VITE_SITE_URL and VITE_DEMO_MODE.
+Fixed publicly visible links to the confirmed Vercel alias.

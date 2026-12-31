@@ -12,7 +12,7 @@ import { eventPath, formPath } from "@/lib/public-links"
  * aria-label needs the bare string.
  */
 export const PRODUCT_NAME = "Convoke"
-export const PRODUCT_APP_HOST = new URL(import.meta.env.VITE_SITE_URL || "https://convoke.vercel.app").host
+export const PRODUCT_APP_HOST = new URL(import.meta.env.VITE_SITE_URL || "https://convoke-gray.vercel.app").host
 export const PRODUCT_SITE_HOST = PRODUCT_APP_HOST
 
 /** Repository and its public resources. */

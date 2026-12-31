@@ -9,12 +9,12 @@
  * OAuth discovery documents advertise the right issuer.
  *
  *   node scripts/smoke-production.mjs
- *   APP_URL=https://convoke.vercel.app node scripts/smoke-production.mjs
+ *   APP_URL=https://convoke-gray.vercel.app node scripts/smoke-production.mjs
  *
  * Exits non-zero on the first failing expectation, so CI stops there.
  */
 
-const APP_URL = (process.env.APP_URL ?? "https://convoke.vercel.app").replace(/\/+$/, "")
+const APP_URL = (process.env.APP_URL ?? "https://convoke-gray.vercel.app").replace(/\/+$/, "")
 const CONVEX_SITE_URL = (
   process.env.CONVEX_SITE_URL ?? "https://your-deployment.convex.site"
 ).replace(/\/+$/, "")

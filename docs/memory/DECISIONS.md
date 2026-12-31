@@ -850,3 +850,12 @@ stable versions, including Start 1.170.3 and start-server-core 1.170.1. Keep
 Vercel's vulnerability protection enabled and commit the regenerated pnpm lockfile.
 The SSR application requires its own public Convex endpoint environment variables,
 even when visitors only open the homepage.
+
+## 2027-01-01 — Public demo deployment
+
+Keep the existing Vercel Hobby project `akgithub2028s-projects/convoke`. Its
+actual public production URL is https://convoke-gray.vercel.app. The previously
+illustrative URL belongs to another project. Use a new dedicated Convex cloud
+project `convoke-demo` (production `uncommon-quail-792`, US East) for public
+sample data and enable `VITE_DEMO_MODE=1` on Vercel production. Stay on free
+plans; optional AI and email providers require their own credentials.

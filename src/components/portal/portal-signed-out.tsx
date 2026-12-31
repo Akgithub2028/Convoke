@@ -84,7 +84,7 @@ export function PortalSignedOut({
                   Your portal link or code
                 </FieldLabel>
                 <FieldDescription>
-                  For example: https://convoke.vercel.app/portal/t/your-code
+                  For example: https://convoke-gray.vercel.app/portal/t/your-code
                 </FieldDescription>
                 <Input
                   id="portal-link"

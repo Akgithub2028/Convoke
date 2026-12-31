@@ -17,7 +17,7 @@ import { LogoMark, Wordmark } from "@/components/brand/logo"
  * - "Powered by" is muted and the wordmark sits one step above it, warming to
  *   full foreground on hover — branded, never shouty;
  * - the whole thing is one link target, and it points at `/`, which *is*
- *   convoke.vercel.app in production and stays correct on dev/staging/preview
+ *   convoke-gray.vercel.app in production and stays correct on dev/staging/preview
  *   where an absolute URL would send people to the wrong deployment.
  *
  * A plain `<a>` on purpose: this renders inside and outside the router (embed

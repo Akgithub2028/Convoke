@@ -75,7 +75,7 @@ const PLACEHOLDER_COPY: Record<
   eventName: { label: "Event name", sample: "Your event" },
   portalLink: {
     label: "Speaker portal link",
-    sample: "https://convoke.vercel.app/portal/t/8f3a…",
+    sample: "https://convoke-gray.vercel.app/portal/t/8f3a…",
   },
   closeDate: {
     label: "Form close date (deadline reminders)",
@@ -83,7 +83,7 @@ const PLACEHOLDER_COPY: Record<
   },
   formLink: {
     label: "Submission form link (deadline reminders)",
-    sample: "https://convoke.vercel.app/submit/ai-summit-2026/cfp",
+    sample: "https://convoke-gray.vercel.app/submit/ai-engineer/ai-summit-2026/cfp",
   },
   taskList: {
     label: "Their outstanding tasks, with due dates (task reminders)",

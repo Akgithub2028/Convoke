@@ -1657,14 +1657,14 @@ function DesignSystemPage() {
                   hint="Public links are never hidden behind a menu. Falls back to a toast carrying the URL when the Clipboard API is unavailable."
                 >
                   <div className="flex flex-wrap items-center gap-2">
-                    <CopyLinkButton url="https://convoke.vercel.app/submit/ai-engineer/ai-summit-2026/main-cfp" />
+                    <CopyLinkButton url="https://convoke-gray.vercel.app/submit/ai-engineer/ai-summit-2026/cfp" />
                     <CopyLinkButton
-                      url="https://convoke.vercel.app/e/ai-engineer/ai-summit-2026"
+                      url="https://convoke-gray.vercel.app/e/ai-engineer/ai-summit-2026"
                       label="Copy public page"
                       variant="ghost"
                     />
                     <CopyLinkButton
-                      url="https://convoke.vercel.app/e/ai-engineer/ai-summit-2026"
+                      url="https://convoke-gray.vercel.app/e/ai-engineer/ai-summit-2026"
                       iconOnly
                     />
                   </div>

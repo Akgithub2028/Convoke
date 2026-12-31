@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://convoke.vercel.app">convoke.vercel.app</a> ·
+  <a href="https://convoke-gray.vercel.app">convoke-gray.vercel.app</a> ·
   <a href="#try-it-now">Try it now</a> ·
   <a href="#what-it-does">Features</a> ·
   <a href="#self-host">Self-host</a> ·
@@ -26,15 +26,15 @@ free, MIT-licensed, and you can self-host it.
 
 ## Try it now
 
-Use these demo routes after deploying Convoke and seeding the demo workspace, or run the same flows locally. The example Vercel domain is provisional.
+Try the public Convoke demo using the seeded workspace, or run the same flows locally.
 
 | I want to… | Go to |
 | --- | --- |
-| **Run an event** (organizer) | [convoke.vercel.app/login](https://convoke.vercel.app/login) → `organizer@demo.convoke.example` / `demo2026` (also printed on the page) |
-| **Submit a talk** (public CFP) | [convoke.vercel.app/submit/ai-engineer/ai-summit-2026/cfp](https://convoke.vercel.app/submit/ai-engineer/ai-summit-2026/cfp) — use any email, you land in the speaker portal |
+| **Run an event** (organizer) | [convoke-gray.vercel.app/login](https://convoke-gray.vercel.app/login) → `organizer@demo.convoke.example` / `demo2026` (also printed on the page) |
+| **Submit a talk** (public CFP) | [convoke-gray.vercel.app/submit/ai-engineer/ai-summit-2026/cfp](https://convoke-gray.vercel.app/submit/ai-engineer/ai-summit-2026/cfp) — use any email, you land in the speaker portal |
 | **See what a speaker sees** | Organizer → Speakers → any row → *Open their portal* (passwordless link) |
-| **Browse a published program** | [convoke.vercel.app/e/ai-engineer/ai-summit-2026](https://convoke.vercel.app/e/ai-engineer/ai-summit-2026) |
-| **Read the docs** | [convoke.vercel.app/docs](https://convoke.vercel.app/docs) |
+| **Browse a published program** | [convoke-gray.vercel.app/e/ai-engineer/ai-summit-2026](https://convoke-gray.vercel.app/e/ai-engineer/ai-summit-2026) |
+| **Read the docs** | [convoke-gray.vercel.app/docs](https://convoke-gray.vercel.app/docs) |
 | **Watch the product tour** | [15-second MP4](public/launch.mp4) |
 
 ![Convoke product tour](public/screenshots/platform-tour.gif)
@@ -99,7 +99,7 @@ sync, a REST API, an MCP server, and an in-app AI copilot — see
 **REST API** — Bearer-authenticated, paginated, 110 operations. Events, forms,
 submissions, speakers, tasks, evaluations, tracks, rooms, statuses, and webhooks with
 HMAC signatures and a delivery log. OpenAPI spec and an interactive reference at
-[`/docs/api`](https://convoke.vercel.app/docs/api).
+[`/docs/api`](https://convoke-gray.vercel.app/docs/api).
 
 ```sh
 curl -H "Authorization: Bearer <key>" \
@@ -116,7 +116,7 @@ decisions · agenda · speakers · speaker tasks · files & review · email · e
 event setup · webhooks & embeds · activity). Every tool that writes refuses without
 `confirm: true`, so destructive operations are gated rather than missing;
 `delete_event` also demands the event's exact name. The current list renders at
-[`/docs/mcp`](https://convoke.vercel.app/docs/mcp).
+[`/docs/mcp`](https://convoke-gray.vercel.app/docs/mcp).
 
 ```sh
 claude mcp add convoke --transport http https://<your-convex-site>/mcp \
@@ -171,10 +171,10 @@ explicit step — nothing is created on deploy. Two knobs for self-hosting:
 4. Deploy. For approved preview origins, configure `EXTRA_TRUSTED_ORIGINS` on Convex.
 5. Optionally configure `RESEND_API_KEY` and a verified `EMAIL_FROM` on Convex, and `OPENROUTER_API_KEY` on Vercel.
 
-For a public demo, seed a dedicated backend and set `VITE_DEMO_MODE=1` before building. The default URL shown in examples is provisional.
+For a public demo, seed a dedicated backend and set `VITE_DEMO_MODE=1` before building. The hosted demo uses a dedicated Convex project and the production Vercel URL above.
 
 ```sh
-APP_URL=https://convoke.vercel.app CONVEX_SITE_URL=https://your-deployment.convex.site pnpm smoke
+APP_URL=https://convoke-gray.vercel.app CONVEX_SITE_URL=https://your-deployment.convex.site pnpm smoke
 ```
 
 ## Tests and CI
@@ -194,5 +194,5 @@ Convoke is released under the [MIT License](LICENSE). Copyright © 2026 Aayaann 
 
 ## Design system
 
-The design system is at [`/design-system`](https://convoke.vercel.app/design-system). Right-click the logo anywhere in the app to access the brand assets.
+The design system is at [`/design-system`](https://convoke-gray.vercel.app/design-system). Right-click the logo anywhere in the app to access the brand assets.
 
