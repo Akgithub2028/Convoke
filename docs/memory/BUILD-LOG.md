@@ -3623,3 +3623,8 @@ credential values and technical captions, strengthened marketing text contrast,
 kept heading sizes, exposed the selected product tab's description on mobile,
 and checked 1440/768/390/320px layouts with no overflow. Fixed reduced-motion
 text visibility and narrow-phone navigation. Local-only; no push or deployment.
+
+WhatsApp preview diagnosis: deployed homepage served relative `og:image` and
+`twitter:image` values despite a valid public 1200×630 PNG. Corrected both to
+absolute URLs resolved against VITE_SITE_URL, added MIME type/image alt text and
+canonical homepage `og:url`. Aayaann approved publishing the correction.

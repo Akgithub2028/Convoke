@@ -38,6 +38,11 @@ export interface RouterContext {
 
 /** Where the reactive websocket goes — warmed from the document head. */
 const CONVEX_ORIGIN = new URL(import.meta.env.VITE_CONVEX_URL as string).origin
+// Social crawlers need a fully qualified URL to download the preview image.
+const SOCIAL_IMAGE_URL = new URL(
+  "/og-image.png",
+  import.meta.env.VITE_SITE_URL || "https://convoke-gray.vercel.app",
+).href
 
 /**
  * The auth token for this request, or `null`.
@@ -138,9 +143,11 @@ export const Route = createRootRouteWithContext<RouterContext>()({
         content:
           "Call for papers, agenda and speaker management in one fast, simple tool.",
       },
-      { property: "og:image", content: "/og-image.png" },
+      { property: "og:image", content: SOCIAL_IMAGE_URL },
+      { property: "og:image:type", content: "image/png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Convoke — Bring your entire event together" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Convoke" },
       {
@@ -148,7 +155,8 @@ export const Route = createRootRouteWithContext<RouterContext>()({
         content:
           "Call for papers, agenda and speaker management in one fast, simple tool.",
       },
-      { name: "twitter:image", content: "/og-image.png" },
+      { name: "twitter:image", content: SOCIAL_IMAGE_URL },
+      { name: "twitter:image:alt", content: "Convoke — Bring your entire event together" },
     ],
     links: [
       // Warm the Convex socket's TCP+TLS handshake while the HTML is still

@@ -40,6 +40,10 @@ export const Route = createFileRoute("/")({
         content: SHARE_DESCRIPTION,
       },
       {
+        property: "og:url",
+        content: new URL("/", import.meta.env.VITE_SITE_URL || "https://convoke-gray.vercel.app").href,
+      },
+      {
         name: "twitter:title",
         content: `${PRODUCT_NAME} — call for papers, agenda and speaker management`,
       },
