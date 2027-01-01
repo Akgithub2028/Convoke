@@ -9,6 +9,7 @@ import {
   handleMcpPost,
 } from "./mcp"
 import { handleApiOptions, handleApiRequest } from "./apiHttp"
+import { handleDiscordInteraction } from "./discordHttp"
 import { FAVICON_PNG_BASE64, FAVICON_SVG } from "./lib/favicon"
 
 // ————————————————————————————————————————————————————————————————————————
@@ -21,6 +22,8 @@ const http = httpRouter()
 
 // Better Auth endpoints (sign-in/up, session, JWT for Convex).
 authComponent.registerRoutes(http, createAuth)
+
+http.route({ path: "/discord/interactions", method: "POST", handler: handleDiscordInteraction })
 
 // ——— Public REST API v1 (convex/apiHttp.ts) ——————————————————————————————
 // One dispatcher owns the whole `/v1/` tree: Convex matches prefixes, not

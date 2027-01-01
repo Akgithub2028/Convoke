@@ -254,3 +254,5 @@ trail visible).
 32. **Hosted positioning (2027-01-01, amended):** Keep source promotion out of the main landing content and demo. A small GitHub source icon in the landing footer links to the repository. Pricing offers self-hosting at $0 software cost (infrastructure at the user’s expense) and the $29/month per workspace cloud plan prominently marked Coming soon. Keep the free live demo prominent. Payment implementation requires its own scope.
 
 33. **Landing redesign (2027-01-01):** Aayaann wants a premium light SaaS page with a slower hero word reveal, a looping inline product tour, macOS-style colored window dots, interactive event-type selections and product previews, responsive hover motion on pricing and demo cards, and a softer charcoal closing section with a visible grid texture. Show changes locally for review. Do not push without fresh explicit authorization.
+
+31. **Discord integration**: Build a complete conference-to-community workflow, including CFP distribution, published agenda, organizer progress and Discord event synchronization. Update landing and demo where relevant. Preserve the no-push rule.

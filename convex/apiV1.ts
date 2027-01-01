@@ -4,6 +4,7 @@ import { internalMutation, internalQuery } from "./_generated/server"
 import type { MutationCtx, QueryCtx } from "./_generated/server"
 import type { Doc, Id } from "./_generated/dataModel"
 import { emitWebhook, generateWebhookSecret, maskSecret } from "./webhooks"
+import { scheduleDiscordSync } from "./discordSync"
 import { eventAccessFor, memberCanSeeEvent, membershipFor } from "./lib/auth"
 import { recordWorkspace } from "./lib/audit"
 import { computeConflicts } from "./agenda"
@@ -2597,6 +2598,7 @@ export const setAgendaPublished = internalMutation({
     const shaped = await eventShape(ctx, fresh as Doc<"events">)
     if (args.published)
       await emitWebhook(ctx, event._id, "agenda.published", shaped)
+    await scheduleDiscordSync(ctx, event._id)
     return { data: shaped }
   },
 })

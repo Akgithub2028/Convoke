@@ -171,6 +171,8 @@ explicit step — nothing is created on deploy. Two knobs for self-hosting:
 4. Deploy. For approved preview origins, configure `EXTRA_TRUSTED_ORIGINS` on Convex.
 5. Optionally configure `RESEND_API_KEY` and a verified `EMAIL_FROM` on Convex, and `OPENROUTER_API_KEY` on Vercel.
 
+For Discord, configure `DISCORD_APPLICATION_ID`, `DISCORD_PUBLIC_KEY` and `DISCORD_BOT_TOKEN` on Convex, set the Discord interaction endpoint to `/discord/interactions` on the Convex site URL, and register the slash command with `node scripts/register-discord.mjs`. The event-level integration settings guide organizers through server installation and channel linking. See the [Discord guide](src/routes/docs/guide/discord.tsx).
+
 For a public demo, seed a dedicated backend and set `VITE_DEMO_MODE=1` before building. The hosted demo uses a dedicated Convex project and the production Vercel URL above.
 
 ```sh

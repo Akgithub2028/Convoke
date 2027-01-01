@@ -1,6 +1,7 @@
 import {
   RiBuilding2Line,
   RiAirplayLine,
+  RiDiscordLine,
   RiBookOpenLine,
   RiCalendarScheduleLine,
   RiCodeSSlashLine,
@@ -122,6 +123,12 @@ export const DOCS_NAV: Array<DocsNavGroup> = [
         title: "Team & workspaces",
         summary: "Invite colleagues and run several events side by side.",
         icon: RiTeamLine,
+      },
+      {
+        to: "/docs/guide/discord",
+        title: "Discord integration",
+        summary: "Share your call for speakers and published program in your community.",
+        icon: RiDiscordLine,
       },
       {
         to: "/docs/guide/airtable-sync",

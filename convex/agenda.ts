@@ -6,6 +6,7 @@ import { requireEventAccess } from "./lib/auth"
 import type { AuditActor } from "./lib/audit"
 import { record as recordAudit } from "./lib/audit"
 import { emitWebhook } from "./webhooks"
+import { scheduleDiscordSync } from "./discordSync"
 
 // A submission is schedulable when accepted (or a manual session).
 function isSchedulable(s: Doc<"submissions">) {
@@ -225,6 +226,7 @@ export const publishAgenda = mutation({
       summary: `Agenda published — ${sessionCount} scheduled session${sessionCount === 1 ? "" : "s"} went public`,
       meta: { sessionCount },
     })
+    await scheduleDiscordSync(ctx, args.eventId)
     return { agendaPublishedAt: now, sessionCount }
   },
 })
@@ -242,6 +244,7 @@ export const unpublishAgenda = mutation({
       action: "unpublished",
       summary: "Agenda unpublished — the public schedule is hidden again",
     })
+    await scheduleDiscordSync(ctx, args.eventId)
     return null
   },
 })
@@ -295,6 +298,7 @@ export const schedule = mutation({
         title: submission.title,
       },
     })
+    await scheduleDiscordSync(ctx, submission.eventId)
     return null
   },
 })
@@ -369,6 +373,7 @@ export const rescheduleInternal = internalMutation({
         label: args.actorLabel,
       },
     })
+    await scheduleDiscordSync(ctx, submission.eventId)
     return null
   },
 })
@@ -395,6 +400,7 @@ export const unschedule = mutation({
       summary: `Removed from the agenda · ${submission.title}`,
       meta: { title: submission.title, previousStartsAt: submission.startsAt },
     })
+    await scheduleDiscordSync(ctx, submission.eventId)
     return null
   },
 })

@@ -2,6 +2,7 @@ import { ConvexError, v } from "convex/values"
 import { mutation, query } from "./_generated/server"
 import { requireEventAccess } from "./lib/auth"
 import { record as recordAudit } from "./lib/audit"
+import { scheduleDiscordSync } from "./discordSync"
 import {
   assertReleasable,
   eventTrackNames,
@@ -212,6 +213,7 @@ export const create = mutation({
       summary: `Form created · ${args.internalName}`,
       meta: { kind: args.kind, slug },
     })
+    await scheduleDiscordSync(ctx, args.eventId)
     return formId
   },
 })
@@ -355,6 +357,9 @@ export const update = mutation({
     })
     // The slug that is actually live now, so the builder can echo the canonical
     // URL back without waiting for the reactive query to land.
+    if (nextSlug || (status !== undefined && status !== form.status) || (closeAt !== undefined && (closeAt ?? undefined) !== form.closeAt) || rest.externalTitle !== undefined || questions !== undefined) {
+      await scheduleDiscordSync(ctx, form.eventId)
+    }
     return { slug: nextSlug ?? form.slug }
   },
 })
@@ -383,6 +388,7 @@ export const duplicate = mutation({
       summary: `Form duplicated from “${internalName}”`,
       meta: { sourceFormId: _id, slug: copySlug },
     })
+    await scheduleDiscordSync(ctx, form.eventId)
     return copyId
   },
 })
@@ -432,6 +438,7 @@ export const remove = mutation({
         ...(orphaned.length > 0 ? { orphanedTrashed: orphaned.length } : {}),
       },
     })
+    await scheduleDiscordSync(ctx, form.eventId)
     return null
   },
 })

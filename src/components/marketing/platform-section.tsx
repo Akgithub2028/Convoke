@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router"
 import {
   RiCalendarCheckLine,
+  RiDiscordLine,
   RiArrowRightLine,
   RiCodeSSlashLine,
   RiPlugLine,
@@ -25,15 +26,22 @@ interface Surface {
   title: string
   description: string
   meta: string
-  to: "/docs/mcp" | "/docs/guide/publish-your-program" | "/docs/api"
+  to: "/docs/mcp" | "/docs/guide/publish-your-program" | "/docs/api" | "/docs/guide/discord"
 }
 
 /**
- * Three ways out of the app — all of them real, all of them documented. One
+ * Four ways out of the app — all of them real, all of them documented. One
  * tight row is the whole section now (trim pass, 2026-08-11): the copilot
  * prompt-chip panel repeated what the MCP cell already says.
  */
 const SURFACES: Array<Surface> = [
+  {
+    icon: RiDiscordLine,
+    title: "Discord",
+    description: "Turn community members into speakers. Share your call for talks, announce the program and sync sessions to Discord Events.",
+    meta: "/convoke agenda",
+    to: "/docs/guide/discord",
+  },
   {
     icon: RiRobot2Line,
     title: "AI assistant",
@@ -64,13 +72,13 @@ export function PlatformSection() {
     <MarketingSection id={SECTION_IDS.platform} tone="muted">
       <SectionIntro
         icon={RiPlugLine}
-        eyebrow="AI & developers"
-        title="Ask an AI to run your event."
-        accent="Or plug it into your own website."
-        description={`Connect Claude, ChatGPT or Codex to ${PRODUCT_NAME} and ask it to chase late speakers, schedule a talk or email everyone. Your website and your calendar can read the program too.`}
+        eyebrow="Integrations"
+        title="Meet your community where it is."
+        accent="Connect the tools you already use."
+        description={`Bring your Discord community into the conference, connect Claude, ChatGPT or Codex to ${PRODUCT_NAME}, and share the program with your website and calendar.`}
       />
 
-      <div className="mt-10 grid gap-4 lg:grid-cols-3">
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {SURFACES.map((surface, index) => (
           <Link
             key={surface.title}

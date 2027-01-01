@@ -26,6 +26,8 @@ import {
   DEMO_PORTAL_URL,
   DEMO_PROGRAM_URL,
   DEMO_SPONSOR_URL,
+  DEMO_WORKSPACE_SLUG,
+  DEMO_EVENT_SLUG,
   SECTION_IDS,
 } from "@/components/marketing/links"
 
@@ -80,7 +82,7 @@ const DEMO_ENTRIES: Array<DemoEntry> = [
   {
     title: "The organizer app",
     description:
-      "Proposals, reviews, the agenda and the emails — the whole thing. Sign in with the demo account below.",
+      "Proposals, reviews, the agenda, email and Discord integration previews. Sign in with the demo account below.",
     cta: "Open the organizer app",
     icon: RiUserSettingsLine,
     to: "/login",
@@ -201,6 +203,17 @@ export function DemoEntries() {
           Browse the published program
           <RiExternalLinkLine size={13} aria-hidden />
         </a>
+      </p>
+      <p className="mt-2 text-base leading-relaxed text-muted-foreground">
+        Community view:{" "}
+        <Link
+          to="/login"
+          search={{ redirect: `/app/${DEMO_WORKSPACE_SLUG}/${DEMO_EVENT_SLUG}/settings/integrations` }}
+          className="inline-flex items-center gap-1 rounded-sm font-medium text-foreground underline underline-offset-4 outline-none hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          Preview the Discord integration
+          <RiArrowRightLine size={13} aria-hidden />
+        </Link>
       </p>
     </MarketingSection>
   )

@@ -24,6 +24,7 @@ import {
 } from "./_generated/server"
 import type {MutationCtx} from "./_generated/server";
 import { requireUser } from "./lib/auth"
+import { deleteDiscordConnection } from "./discord"
 import { createAuth } from "./auth"
 import { DEFAULT_TEMPLATES, portalLinkFor, renderTemplate } from "./lib/email"
 import { formPath } from "./lib/publicLinks"
@@ -260,6 +261,7 @@ async function purgeEvent(ctx: MutationCtx, eventId: Id<"events">) {
   // it behind after the event is gone would keep somebody's Airtable
   // credential in the deployment with nothing pointing at it — the one row in
   // this cascade that is a secret, so it is never skipped.
+  await deleteDiscordConnection(ctx, eventId)
   const airtable = await ctx.db
     .query("airtableConnections")
     .withIndex("by_eventId", (q) => q.eq("eventId", eventId))

@@ -15,7 +15,7 @@ import "@/components/marketing/marketing.css"
 
 /** The one-line pitch used by every social/preview card for this page. */
 const SHARE_DESCRIPTION =
-  "Bring your speakers, proposals, reviews, and agenda together in one event management platform."
+  "Bring speakers, proposals, reviews, and agendas together and share your program with your community."
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Collect talks, review proposals, build the agenda, give every speaker a portal and send the emails — one fast event management platform.",
+          "Collect talks, review proposals, build the agenda, give every speaker a portal and share your program in Discord.",
       },
       // The root sets site-wide defaults; the landing page is the one surface
       // that gets shared, so it overrides them with the positioning line

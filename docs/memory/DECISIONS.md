@@ -904,3 +904,7 @@ copy/links, 18–20px for primary descriptions, more legible 14px credential/cod
 labels, and stronger marketing-only muted text contrast. Keep the smallest phone
 navigation usable via the menu, with no horizontal overflow. Reduced-motion
 visitors should see text immediately.
+
+### 2027-01-01 — Discord as a community distribution channel
+
+Aayaann approved building the Discord integration as a complete product workflow. Convoke owns the conference lifecycle (CFP, reviews, speakers and published agenda). Discord is the community-facing distribution and scheduled-event surface. Event settings own the connection, slash commands share public material, organizer status is private, and scheduled-event synchronization follows published sessions. The shared demo must expose the workflow safely without posting to real servers. The landing page and user guide include Discord. Keep all changes local until explicit push authorization.

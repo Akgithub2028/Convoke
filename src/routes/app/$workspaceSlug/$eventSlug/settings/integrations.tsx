@@ -8,6 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
+import { DiscordCard } from "@/components/settings/discord-card"
 import { AirtableCard } from "@/components/settings/airtable-card"
 import { WebhooksCard } from "@/components/settings/webhooks-card"
 import { useCurrentEvent } from "@/lib/current-event"
@@ -41,6 +42,8 @@ function IntegrationsPage() {
 
   return (
     <div className="flex flex-col gap-6">
+      <DiscordCard key={event._id} event={event} />
+
       <AirtableCard eventId={event._id} />
 
       <WebhooksCard eventId={event._id} />

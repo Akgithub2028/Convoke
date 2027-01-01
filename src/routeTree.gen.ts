@@ -70,6 +70,7 @@ import { Route as DocsGuideAirtableSyncRouteImport } from './routes/docs/guide/a
 import { Route as DocsGuideBuildTheAgendaRouteImport } from './routes/docs/guide/build-the-agenda'
 import { Route as DocsGuideChaseSpeakersRouteImport } from './routes/docs/guide/chase-speakers'
 import { Route as DocsGuideCreateACfpFormRouteImport } from './routes/docs/guide/create-a-cfp-form'
+import { Route as DocsGuideDiscordRouteImport } from './routes/docs/guide/discord'
 import { Route as DocsGuideGettingStartedRouteImport } from './routes/docs/guide/getting-started'
 import { Route as DocsGuidePublishYourProgramRouteImport } from './routes/docs/guide/publish-your-program'
 import { Route as DocsGuideReviewAndDecideRouteImport } from './routes/docs/guide/review-and-decide'
@@ -424,6 +425,11 @@ const DocsGuideCreateACfpFormRoute = DocsGuideCreateACfpFormRouteImport.update({
   path: '/guide/create-a-cfp-form',
   getParentRoute: () => DocsRouteRoute,
 } as any)
+const DocsGuideDiscordRoute = DocsGuideDiscordRouteImport.update({
+  id: '/guide/discord',
+  path: '/guide/discord',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
 const DocsGuideGettingStartedRoute = DocsGuideGettingStartedRouteImport.update({
   id: '/guide/getting-started',
   path: '/guide/getting-started',
@@ -728,6 +734,7 @@ export interface FileRoutesByFullPath {
   '/docs/guide/build-the-agenda': typeof DocsGuideBuildTheAgendaRoute
   '/docs/guide/chase-speakers': typeof DocsGuideChaseSpeakersRoute
   '/docs/guide/create-a-cfp-form': typeof DocsGuideCreateACfpFormRoute
+  '/docs/guide/discord': typeof DocsGuideDiscordRoute
   '/docs/guide/getting-started': typeof DocsGuideGettingStartedRoute
   '/docs/guide/publish-your-program': typeof DocsGuidePublishYourProgramRoute
   '/docs/guide/review-and-decide': typeof DocsGuideReviewAndDecideRoute
@@ -828,6 +835,7 @@ export interface FileRoutesByTo {
   '/docs/guide/build-the-agenda': typeof DocsGuideBuildTheAgendaRoute
   '/docs/guide/chase-speakers': typeof DocsGuideChaseSpeakersRoute
   '/docs/guide/create-a-cfp-form': typeof DocsGuideCreateACfpFormRoute
+  '/docs/guide/discord': typeof DocsGuideDiscordRoute
   '/docs/guide/getting-started': typeof DocsGuideGettingStartedRoute
   '/docs/guide/publish-your-program': typeof DocsGuidePublishYourProgramRoute
   '/docs/guide/review-and-decide': typeof DocsGuideReviewAndDecideRoute
@@ -934,6 +942,7 @@ export interface FileRoutesById {
   '/docs/guide/build-the-agenda': typeof DocsGuideBuildTheAgendaRoute
   '/docs/guide/chase-speakers': typeof DocsGuideChaseSpeakersRoute
   '/docs/guide/create-a-cfp-form': typeof DocsGuideCreateACfpFormRoute
+  '/docs/guide/discord': typeof DocsGuideDiscordRoute
   '/docs/guide/getting-started': typeof DocsGuideGettingStartedRoute
   '/docs/guide/publish-your-program': typeof DocsGuidePublishYourProgramRoute
   '/docs/guide/review-and-decide': typeof DocsGuideReviewAndDecideRoute
@@ -1042,6 +1051,7 @@ export interface FileRouteTypes {
     | '/docs/guide/build-the-agenda'
     | '/docs/guide/chase-speakers'
     | '/docs/guide/create-a-cfp-form'
+    | '/docs/guide/discord'
     | '/docs/guide/getting-started'
     | '/docs/guide/publish-your-program'
     | '/docs/guide/review-and-decide'
@@ -1142,6 +1152,7 @@ export interface FileRouteTypes {
     | '/docs/guide/build-the-agenda'
     | '/docs/guide/chase-speakers'
     | '/docs/guide/create-a-cfp-form'
+    | '/docs/guide/discord'
     | '/docs/guide/getting-started'
     | '/docs/guide/publish-your-program'
     | '/docs/guide/review-and-decide'
@@ -1247,6 +1258,7 @@ export interface FileRouteTypes {
     | '/docs/guide/build-the-agenda'
     | '/docs/guide/chase-speakers'
     | '/docs/guide/create-a-cfp-form'
+    | '/docs/guide/discord'
     | '/docs/guide/getting-started'
     | '/docs/guide/publish-your-program'
     | '/docs/guide/review-and-decide'
@@ -1756,6 +1768,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsGuideCreateACfpFormRouteImport
       parentRoute: typeof DocsRouteRoute
     }
+    '/docs/guide/discord': {
+      id: '/docs/guide/discord'
+      path: '/guide/discord'
+      fullPath: '/docs/guide/discord'
+      preLoaderRoute: typeof DocsGuideDiscordRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
     '/docs/guide/getting-started': {
       id: '/docs/guide/getting-started'
       path: '/guide/getting-started'
@@ -2223,6 +2242,7 @@ interface DocsRouteRouteChildren {
   DocsGuideBuildTheAgendaRoute: typeof DocsGuideBuildTheAgendaRoute
   DocsGuideChaseSpeakersRoute: typeof DocsGuideChaseSpeakersRoute
   DocsGuideCreateACfpFormRoute: typeof DocsGuideCreateACfpFormRoute
+  DocsGuideDiscordRoute: typeof DocsGuideDiscordRoute
   DocsGuideGettingStartedRoute: typeof DocsGuideGettingStartedRoute
   DocsGuidePublishYourProgramRoute: typeof DocsGuidePublishYourProgramRoute
   DocsGuideReviewAndDecideRoute: typeof DocsGuideReviewAndDecideRoute
@@ -2241,6 +2261,7 @@ const DocsRouteRouteChildren: DocsRouteRouteChildren = {
   DocsGuideBuildTheAgendaRoute: DocsGuideBuildTheAgendaRoute,
   DocsGuideChaseSpeakersRoute: DocsGuideChaseSpeakersRoute,
   DocsGuideCreateACfpFormRoute: DocsGuideCreateACfpFormRoute,
+  DocsGuideDiscordRoute: DocsGuideDiscordRoute,
   DocsGuideGettingStartedRoute: DocsGuideGettingStartedRoute,
   DocsGuidePublishYourProgramRoute: DocsGuidePublishYourProgramRoute,
   DocsGuideReviewAndDecideRoute: DocsGuideReviewAndDecideRoute,

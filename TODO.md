@@ -472,3 +472,9 @@ Effort: XS <30min · S ~1h · M ~half day · L ~a day+.
 ## Standing process
 - ✅ Git repo = source of truth; commit+push incrementally; no Claude co-author
 - 🔁 Keep RULES/DECISIONS/BUILD-LOG/TODO current every session; heavy subagents + Workflow
+
+## Discord integration (2027-01-01)
+- ✅ Secure event-to-channel setup, slash commands, public CFP and program announcements, private organizer status.
+- ✅ Published session synchronization, announcement controls, integration settings, demo previews, public landing and documentation.
+- ✅ Local typecheck, lint, production build, unit suite and Chromium demo verification.
+- ⏳ Configure the Discord application and verify server installation and real Discord delivery before release.

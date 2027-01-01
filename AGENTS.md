@@ -59,6 +59,8 @@ embeddable gallery/itinerary widgets, AI-assisted review, payments, CRM, marketi
 is fine. Accepted speakers can still edit submissions (no locking needed). Co-speaker
 portal accounts are nice-to-have. Airtable read-only is fine (bonus, not core) — we ship the mirror plus an opt-in, per-column write-back.
 
+**Discord integration (approved 2027-01-01):** Event settings → Integrations links a Discord channel to one event, via a one-time organizer code and a verified Discord server manager. `/convoke cfp`, `agenda`, `publish` and `status` connect community discovery with the Convoke conference workflow. Only the linked organizer can run private status or privileged commands; published content drives opt-in automated announcements and native scheduled events. Demo previews never call Discord.
+
 ## Canonical domain language (match Sessionboard exactly)
 
 - **Abstracts** = applications to speak (came through a form). **Sessions** = confirmed

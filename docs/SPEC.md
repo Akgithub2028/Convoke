@@ -229,6 +229,10 @@ minutes. Nothing is ever read back from Airtable. Env: `AIRTABLE_DEMO_MODE=1` sk
 validation and simulates the sync (labelled in the UI) so the flow is demo-able without
 an Airtable account.
 
+### 5.2 Discord community integration
+
+Event settings link an event to an announcement channel using a one-time setup code and a Discord server administrator. Slash commands share public CFP forms and the published program, with organizer progress restricted to the linked organizer. Discord scheduled events follow published sessions and changes according to the event's integration settings. Demo visitors can preview messages without contacting Discord. The server-side app credentials are configured per deployment.
+
 ## 6. Public API (bonus)
 
 `/api/v1/*` via Convex HTTP actions, mirroring Sessionboard's shape: Bearer token

@@ -10,6 +10,7 @@ import {
 } from "./lib/auth"
 import { record as recordAudit } from "./lib/audit"
 import { deleteEventBlobs } from "./lib/files"
+import { deleteDiscordConnection } from "./discord"
 import {
   eventPath,
   resolvePublicEvent,
@@ -214,6 +215,7 @@ export async function deleteEventCascade(
   // Storage first — it reads the rows that are about to be deleted. Without
   // this, every uploaded deck, headshot and logo would outlive its event as
   // an unreachable blob nobody can ever find again.
+  await deleteDiscordConnection(ctx, eventId)
   await deleteEventBlobs(ctx, eventId)
   const byEventId = [
     "rooms",

@@ -3628,3 +3628,10 @@ WhatsApp preview diagnosis: deployed homepage served relative `og:image` and
 `twitter:image` values despite a valid public 1200×630 PNG. Corrected both to
 absolute URLs resolved against VITE_SITE_URL, added MIME type/image alt text and
 canonical homepage `og:url`. Aayaann approved publishing the correction.
+
+
+## 2027-01-01 — Discord integration
+
+Implemented event-scoped, channel-bound Discord connections via expiring one-time setup codes, signed HTTP slash interactions, replay protection, permission rechecks, private review progress, CFP and program announcements, and native upcoming scheduled-event reconciliation. Opt-in background sync uses coalesced agenda/form changes and a five-minute sweep, with rate-limit recovery and stable remote event ownership. The organizer integrations page has connection and demo workflows, announcement and scheduled-event previews, controls, error handling and disconnect. Added a Discord landing integration card and demo shortcut, user/self-hosting guide, environment sample, and command-registration script.
+
+Verification: TypeScript and production build passed, full ESLint passed with initial warnings subsequently cleaned, and 454 unit tests passed across 13 files. Local anonymous Convex functions bundled successfully. Chromium opened the published landing/docs and verified the seeded demo connection, CFP, program and scheduled-event preview. The demo schedule is historical, so native-event preview shows both actual schedule examples and the upcoming eligible count. Live Discord delivery requires a configured application and test server. No Git commit, push or remote deployment.

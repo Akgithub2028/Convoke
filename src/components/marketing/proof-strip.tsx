@@ -18,7 +18,7 @@ import { SECTION_IDS } from "@/components/marketing/links"
 
 const EVENT_TYPES = [
   { label: "Developer conferences", icon: RiCodeSSlashLine, detail: "Collect technical talks, route them by track, and give reviewers a clear scoring workflow." },
-  { label: "Community meetups", icon: RiCommunityLine, detail: "Coordinate speakers, keep track of their details, and share an up-to-date program with the community." },
+  { label: "Community meetups", icon: RiCommunityLine, detail: "Invite speakers from Discord, coordinate their talks in Convoke and share an up-to-date program with your community." },
   { label: "Company summits", icon: RiBuilding2Line, detail: "Bring internal teams and invited guests together across rooms, tracks, and a shared agenda." },
   { label: "Academic symposia", icon: RiGraduationCapLine, detail: "Collect abstracts, coordinate multi-round evaluation, and build a program around your accepted work." },
   { label: "Hackathons", icon: RiLightbulbFlashLine, detail: "Plan workshops, coordinate mentors and judges, and keep every scheduled activity in one place." },

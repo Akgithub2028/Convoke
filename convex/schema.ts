@@ -823,6 +823,52 @@ export default defineSchema({
   }).index("by_eventId", ["eventId"]),
 
   // ——— Integrations —————————————————————————————————————————————————————
+  // Discord binds one Convoke event to one guild/channel. Link codes carry
+  // a short-lived authorization from an event administrator; only their hash
+  // is stored. The Discord identity is recorded separately for private commands.
+  discordLinkCodes: defineTable({
+    eventId: v.id("events"),
+    userId: v.string(),
+    codeHash: v.string(),
+    expiresAt: v.number(),
+  }).index("by_eventId", ["eventId"]).index("by_codeHash", ["codeHash"]),
+
+  // Signed Discord interactions can be retransmitted within the signature
+  // validity window. Keep a short-lived receipt to prevent duplicate effects.
+  discordInteractions: defineTable({
+    interactionId: v.string(),
+    receivedAt: v.number(),
+  }).index("by_interactionId", ["interactionId"]).index("by_receivedAt", ["receivedAt"]),
+
+  discordConnections: defineTable({
+    eventId: v.id("events"),
+    guildId: v.string(),
+    channelId: v.string(),
+    linkedByDiscordUserId: v.string(),
+    linkedByUserId: v.string(),
+    demo: v.optional(v.boolean()),
+    autoAnnounce: v.optional(v.boolean()),
+    syncScheduledEvents: v.optional(v.boolean()),
+    cfpFingerprint: v.optional(v.string()),
+    cfpMessageId: v.optional(v.string()),
+    agendaFingerprint: v.optional(v.string()),
+    agendaMessageId: v.optional(v.string()),
+    syncQueued: v.optional(v.boolean()),
+    syncLeaseUntil: v.optional(v.number()),
+    syncLeaseToken: v.optional(v.string()),
+    lastSyncedAt: v.optional(v.number()),
+    lastSyncError: v.optional(v.string()),
+  }).index("by_eventId", ["eventId"])
+    .index("by_guildId_channelId", ["guildId", "channelId"]),
+
+  discordScheduledEvents: defineTable({
+    connectionId: v.id("discordConnections"),
+    submissionId: v.id("submissions"),
+    discordId: v.string(),
+    fingerprint: v.string(),
+  }).index("by_connectionId", ["connectionId"])
+    .index("by_connectionId_submissionId", ["connectionId", "submissionId"]),
+
   // Airtable sync (docs/memory/RULES.md 15, convex/airtable.ts). At most one
   // connection per event: the organizer's own base, mirrored into by us —
   // one-way unless they explicitly switch write-back on, field by field.

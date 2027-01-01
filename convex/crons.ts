@@ -140,4 +140,7 @@ crons.cron(
 crons.cron("webhook-delivery-sweep", "20 4 * * *", internal.webhooks.sweepDeliveries, {})
 crons.cron("upload-intent-sweep", "40 4 * * *", internal.webhooks.sweepUploadIntents, {})
 
+// Discord uses the same public program as the organizer’s published agenda.
+crons.interval("discord-sync", { minutes: 5 }, internal.discordSync.sweep, {})
+
 export default crons
